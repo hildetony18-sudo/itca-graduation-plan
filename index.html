@@ -1,430 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ITCA Graduation Plan</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
   :root{
-    --ink:#1b2230;
-    --ink-soft:#4a5468;
-    --line:#c9d0dd;
-    --line-soft:#dfe4ee;
-    --paper:#f4f5f8;
-    --card:#ffffff;
-    --card-2:#eef1f6;
-    --navy:#1f3a68;
-    --navy-deep:#152a4d;
-    --brick:#b8391f;
-    --brick-deep:#8f2c17;
-    --brick-wash:#fdf1ee;
-    --green:#2f6f4e;
-    --green-wash:#eaf5ee;
-    --amber:#a8710a;
-    --focus:#2f6f9e;
-    --shadow: 0 1px 2px rgba(27,34,48,.06), 0 8px 20px -12px rgba(27,34,48,.18);
+    --ink:#1b2230; --ink-soft:#4a5468;
+    --line:#c9d0dd; --line-soft:#dfe4ee;
+    --paper:#f4f5f8; --card:#ffffff; --card-2:#eef1f6;
+    --navy:#1f3a68; --navy-deep:#152a4d;
+    --brick:#b8391f; --brick-deep:#8f2c17; --brick-wash:#fdf1ee;
+    --green:#2f6f4e; --green-wash:#eaf5ee;
+    --amber:#9a5b00; --amber-wash:#fff3dc;
+    --red:#a8321f; --focus:#2f6f9e;
+    --shadow:0 1px 2px rgba(27,34,48,.06),0 8px 20px -12px rgba(27,34,48,.18);
   }
-
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --ink:#e8ebf2;
-      --ink-soft:#a8b0c2;
-      --line:#333f56;
-      --line-soft:#2a3348;
-      --paper:#11151f;
-      --card:#171d2b;
-      --card-2:#1c2334;
-      --navy:#7fa6dd;
-      --navy-deep:#a9c4e8;
-      --brick:#e0765a;
-      --brick-deep:#f0a186;
-      --brick-wash:#2a1b17;
-      --green:#7bc99a;
-      --green-wash:#152720;
-      --amber:#e0b055;
-      --focus:#7fb4dd;
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.5);
+      --ink:#e8ebf2; --ink-soft:#a8b0c2;
+      --line:#333f56; --line-soft:#2a3348;
+      --paper:#11151f; --card:#171d2b; --card-2:#1c2334;
+      --navy:#7fa6dd; --navy-deep:#a9c4e8;
+      --brick:#e0765a; --brick-deep:#f0a186; --brick-wash:#2a1b17;
+      --green:#7bc99a; --green-wash:#152720;
+      --amber:#f2b95b; --amber-wash:#3a2c12;
+      --red:#f0907c; --focus:#7fb4dd;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.5);
     }
   }
   :root[data-theme="dark"]{
-    --ink:#e8ebf2;
-    --ink-soft:#a8b0c2;
-    --line:#333f56;
-    --line-soft:#2a3348;
-    --paper:#11151f;
-    --card:#171d2b;
-    --card-2:#1c2334;
-    --navy:#7fa6dd;
-    --navy-deep:#a9c4e8;
-    --brick:#e0765a;
-    --brick-deep:#f0a186;
-    --brick-wash:#2a1b17;
-    --green:#7bc99a;
-    --green-wash:#152720;
-    --amber:#e0b055;
-    --focus:#7fb4dd;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.5);
+    --ink:#e8ebf2; --ink-soft:#a8b0c2;
+    --line:#333f56; --line-soft:#2a3348;
+    --paper:#11151f; --card:#171d2b; --card-2:#1c2334;
+    --navy:#7fa6dd; --navy-deep:#a9c4e8;
+    --brick:#e0765a; --brick-deep:#f0a186; --brick-wash:#2a1b17;
+    --green:#7bc99a; --green-wash:#152720;
+    --amber:#f2b95b; --amber-wash:#3a2c12;
+    --red:#f0907c; --focus:#7fb4dd;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.5);
   }
 
   *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Work Sans', system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{ background: var(--focus); color:#fff; }
-
-  h1,h2,h3{ font-family:'Oswald', system-ui, sans-serif; text-wrap:balance; margin:0; }
-
-  .code, .credit-tag, .totalnum{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-
-  a{ color:var(--focus); }
-
-  button, select, input{ font-family:inherit; }
-
-  /* ---------- Shell ---------- */
-  .wrap{ max-width:1320px; margin:0 auto; padding: 22px 22px 60px; }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Work Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--focus);color:#fff;}
+  h1,h2,h3{font-family:'Oswald',system-ui,sans-serif;text-wrap:balance;margin:0;}
+  .totalnum{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  a{color:var(--focus);}
+  button,select,input,textarea{font-family:inherit;}
+  .wrap{max-width:1320px;margin:0 auto;padding:22px 22px 60px;}
 
   /* ---------- Masthead ---------- */
-  .masthead{
-    display:flex; align-items:center; gap:18px;
-    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-    border-radius:14px;
-    padding:20px 26px;
-    box-shadow: var(--shadow);
-    color:#f4f7fc;
-  }
-  :root[data-theme="dark"] .masthead, @media (prefers-color-scheme: dark){ }
-  .badge{
-    flex: 0 0 auto;
-    width:52px; height:52px; border-radius:12px;
-    background: rgba(255,255,255,.14);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Oswald', sans-serif; font-weight:700; font-size:20px;
-    color:#fff; letter-spacing:.02em;
-    border:1px solid rgba(255,255,255,.28);
-  }
-  .masthead-title{ flex: 1 1 auto; min-width:220px; }
-  .eyebrow{
-    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
-    color:#c9d8f2; font-weight:600; margin:0 0 2px;
-  }
-  .masthead h1{
-    font-size: clamp(22px, 2.6vw, 32px);
-    font-weight:700; letter-spacing:.01em; color:#fff;
-  }
-  .masthead .org{
-    font-size:13px; color:#cfdcf3; margin-top:3px;
-  }
-  .masthead-actions{
-    display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
-  }
-  .btn{
-    appearance:none; border:1px solid rgba(255,255,255,.35);
-    background: rgba(255,255,255,.08); color:#fff;
-    padding:9px 14px; border-radius:9px; font-size:13px; font-weight:600;
-    cursor:pointer; display:inline-flex; align-items:center; gap:7px;
-    transition: background .15s ease, transform .1s ease;
-  }
-  .btn:hover{ background: rgba(255,255,255,.18); }
-  .btn:active{ transform: translateY(1px); }
-  .btn:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-  .btn-primary{ background:#fff; color:var(--navy-deep); border-color:#fff; }
-  .btn-primary:hover{ background:#eef3fb; }
+  .masthead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(180deg,#1f3a68 0%,#152a4d 100%);border-radius:14px;padding:20px 26px;box-shadow:var(--shadow);color:#f4f7fc;}
+  .badge{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;color:#fff;letter-spacing:.02em;border:1px solid rgba(255,255,255,.28);}
+  .masthead-title{flex:1 1 240px;min-width:220px;}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9d8f2;font-weight:600;margin:0 0 2px;}
+  .masthead h1{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:.01em;color:#fff;}
+  .masthead .org{font-size:13px;color:#cfdcf3;margin-top:3px;}
+  .masthead-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+  .btn{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s ease,transform .1s ease;}
+  .btn:hover{background:rgba(255,255,255,.18);}
+  .btn:active{transform:translateY(1px);}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .btn-primary{background:#fff;color:#152a4d;border-color:#fff;}
+  .btn-primary:hover{background:#eef3fb;}
 
-  /* ---------- Shared cloud database bar ---------- */
-  .cloudbar{
-    margin-top:14px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    box-shadow: var(--shadow);
-    padding:13px 20px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    flex-wrap:wrap;
-  }
-  .cloudbar .cloud-label{
-    font-size:11px; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--ink-soft); font-weight:700; white-space:nowrap;
-  }
-  .cloudbar .cloud-sub{ font-size:12.5px; color:var(--ink-soft); flex:1 1 auto; min-width:180px; }
-  .cloud-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  .cloud-btn{
-    appearance:none; border:1.5px solid var(--navy); background:var(--navy); color:#fff;
-    padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;
-  }
-  .cloud-btn:hover{ background:var(--navy-deep); }
-  .cloud-btn.secondary{ background:transparent; color:var(--navy); }
-  .cloud-btn.secondary:hover{ background:var(--card-2); }
-  .cloud-status{
-    font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px;
-    cursor:pointer; border:none; letter-spacing:.02em;
-  }
-  .cloud-status.locked{ background:var(--brick-wash); color:var(--brick-deep); }
-  .cloud-status.unlocked{ background:var(--green-wash); color:var(--green); }
+  /* ---------- Toolbars (roster, student picker, shared database) ---------- */
+  .cloudbar{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:13px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .cloudbar[hidden]{display:none;}
+  .cloudbar .cloud-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:700;white-space:nowrap;}
+  .cloudbar .cloud-sub{font-size:12.5px;color:var(--ink-soft);flex:1 1 220px;min-width:180px;}
+  .cloudbar input[type=search],.cloudbar select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink);background:var(--paper);min-width:150px;}
+  .cloud-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .cloud-btn,.sbtn{appearance:none;border:1.5px solid var(--navy);background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .cloud-btn:hover,.sbtn:hover{background:var(--navy-deep);}
+  .cloud-btn.secondary,.sbtn.secondary{background:transparent;color:var(--navy);}
+  .cloud-btn.secondary:hover,.sbtn.secondary:hover{background:var(--card-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cloud-btn,:root:not([data-theme="light"]) .sbtn{color:#11151f;} :root:not([data-theme="light"]) .cloud-btn.secondary,:root:not([data-theme="light"]) .sbtn.secondary{color:var(--navy);} }
+  .cloud-status{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;border:none;letter-spacing:.02em;}
+  .cloud-status.locked{background:var(--brick-wash);color:var(--brick-deep);}
+  .cloud-status.unlocked{background:var(--green-wash);color:var(--green);}
 
-  /* ---------- Cloud picker modal ---------- */
-  .modal-overlay{
-    position:fixed; inset:0; background:rgba(15,20,30,.55);
-    display:flex; align-items:flex-start; justify-content:center;
-    padding:60px 20px; z-index:1000;
-  }
-  .modal-card{
-    background:var(--card); border-radius:14px; box-shadow: var(--shadow);
-    width:100%; max-width:560px; max-height:78vh; overflow:hidden;
-    display:flex; flex-direction:column; border:1px solid var(--line);
-  }
-  .modal-head{
-    padding:15px 20px; border-bottom:1px solid var(--line);
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  .modal-head h2{ font-size:15px; margin:0; color:var(--navy); }
-  .modal-close{
-    appearance:none; border:none; background:none; font-size:22px; line-height:1;
-    cursor:pointer; color:var(--ink-soft); padding:2px 6px; border-radius:6px;
-  }
-  .modal-close:hover{ background:var(--card-2); }
-  .modal-search{ padding:12px 20px; border-bottom:1px solid var(--line-soft); }
-  .modal-search input{
-    width:100%; border:1px solid var(--line); border-radius:8px;
-    padding:8px 11px; font-size:14px; color:var(--ink); background:var(--paper);
-  }
-  .modal-list{ overflow-y:auto; padding:8px; }
-  .modal-row{
-    display:flex; justify-content:space-between; align-items:center; gap:10px;
-    padding:10px 12px; border-radius:8px; cursor:pointer;
-  }
-  .modal-row:hover{ background:var(--card-2); }
-  .modal-row .mrow-name{ font-weight:600; color:var(--ink); font-size:13.5px; }
-  .modal-row .mrow-meta{ font-size:11.5px; color:var(--ink-soft); white-space:nowrap; }
-  .modal-empty{ padding:34px 20px; text-align:center; color:var(--ink-soft); font-size:13.5px; }
+  /* ---------- Modals ---------- */
+  .modal-overlay,.overlay{position:fixed;inset:0;background:rgba(15,20,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:60px 20px;z-index:1000;}
+  .modal-card,.modal{background:var(--card);border-radius:14px;box-shadow:var(--shadow);width:100%;max-width:560px;max-height:78vh;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);}
+  .modal-head{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;}
+  .modal-head h2{font-size:15px;margin:0;color:var(--navy);}
+  .modal-close{appearance:none;border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink-soft);padding:2px 6px;border-radius:6px;}
+  .modal-close:hover{background:var(--card-2);}
+  .modal-search{padding:12px 20px;border-bottom:1px solid var(--line-soft);}
+  .modal-search input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:14px;color:var(--ink);background:var(--paper);}
+  .modal-list{overflow-y:auto;padding:8px;}
+  .modal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;}
+  .modal-row:hover{background:var(--card-2);}
+  .modal-row .mrow-name{font-weight:600;color:var(--ink);font-size:13.5px;}
+  .modal-row .mrow-meta{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
+  .modal-empty{padding:34px 20px;text-align:center;color:var(--ink-soft);font-size:13.5px;}
+  .confirm-card{max-width:400px;}
+  .confirm-card .confirm-body{padding:16px 20px 4px;font-size:13.5px;color:var(--ink);}
+  .confirm-card .confirm-actions{padding:16px 20px 20px;display:flex;gap:10px;justify-content:flex-end;}
+  .confirm-card .cloud-btn.secondary{border-color:var(--line);color:var(--ink-soft);}
 
-  /* ---------- Toasts & confirm dialog (replace native alert/confirm, which
-     freeze automated/kiosk browsers and look out of place) ---------- */
-  .toast-stack{
-    position:fixed; left:50%; top:22px; transform:translateX(-50%);
-    z-index:1200; display:flex; flex-direction:column; gap:8px; align-items:center;
-    pointer-events:none;
-  }
-  .toast{
-    pointer-events:auto;
-    background:var(--navy); color:#fff; font-size:13.5px; font-weight:600;
-    padding:11px 18px; border-radius:9px; box-shadow: var(--shadow);
-    max-width:420px; text-align:center; opacity:0; transform:translateY(-8px);
-    transition:opacity .18s ease, transform .18s ease;
-  }
-  .toast.error{ background:var(--brick-deep); }
-  .toast.show{ opacity:1; transform:translateY(0); }
-  .confirm-card{ max-width:400px; }
-  .confirm-card .confirm-body{ padding:16px 20px 4px; font-size:13.5px; color:var(--ink); }
-  .confirm-card .confirm-actions{
-    padding:16px 20px 20px; display:flex; gap:10px; justify-content:flex-end;
-  }
-  .confirm-card .cloud-btn.secondary{ border-color:var(--line); color:var(--ink-soft); }
+  .modal.wide{max-width:1060px;max-height:84vh;}
+  .modal.wide .mhead{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .modal.wide .mhead h2{font-size:17px;color:var(--navy);}
+  .modal.wide .mtools{padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line-soft);}
+  .modal.wide .mtools select,.modal.wide .mtools input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;color:var(--ink);background:var(--paper);}
+  .modal.wide .mscroll{overflow:auto;padding:6px 20px 16px;}
+  .dl-note{font-size:12.5px;color:var(--ink-soft);line-height:1.5;padding:10px 0 4px;}
+  table.dl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
+  table.dl th{position:sticky;top:0;background:var(--card);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);padding:8px;border-bottom:2px solid var(--line);}
+  table.dl td{padding:7px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  table.dl tr.go{cursor:pointer;} table.dl tr.go:hover{background:var(--card-2);}
+  table.sum th,table.sum td{text-align:right;} table.sum th:first-child,table.sum td:first-child{text-align:left;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .pill.met{background:var(--green-wash);color:var(--green);}
+  .pill.ip{background:var(--amber-wash);color:var(--amber);}
+  .pill.no{background:#fdecea;color:#a8321f;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pill.no{background:#3a1c18;color:#f0907c;} }
+  .warn{color:var(--red);font-weight:700;font-size:11.5px;}
 
-  /* ---------- Identity bar (name / date / pathway / total) ---------- */
-  .idbar{
-    margin-top:14px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    box-shadow: var(--shadow);
-    padding:16px 20px;
-    display:grid;
-    grid-template-columns: 1.3fr 1fr 1.3fr auto;
-    gap:16px;
-    align-items:end;
-  }
-  .field label, .stat label{
-    display:block; font-size:11px; text-transform:uppercase; letter-spacing:.1em;
-    color:var(--ink-soft); font-weight:600; margin-bottom:6px;
-  }
-  .field input[type="text"], .field input[type="date"]{
-    width:100%; border:1px solid var(--line); border-radius:8px;
-    padding:9px 11px; font-size:14.5px; color:var(--ink); background:var(--paper);
-  }
-  .field input:focus-visible{ outline:2px solid var(--focus); outline-offset:1px; }
-  .pathway-select{
-    width:100%; border:1.5px solid var(--brick); border-radius:8px;
-    padding:9px 34px 9px 11px; font-size:14.5px; font-weight:600; color:var(--brick-deep);
-    background:var(--brick-wash);
-    appearance:none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238f2c17'><path d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='%238f2c17' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat:no-repeat; background-position: right 10px center; background-size:16px;
-  }
-  .pathway-select:focus-visible{ outline:2px solid var(--focus); outline-offset:1px; }
-  .stat{ text-align:right; min-width:118px; }
-  .stat .totalnum{ font-size:26px; font-weight:600; color:var(--green); line-height:1; }
-  .stat .totalnum .of{ font-size:14px; color:var(--ink-soft); font-weight:500; }
-  .stat .bar{ height:6px; border-radius:4px; background:var(--line-soft); margin-top:8px; overflow:hidden; }
-  .stat .bar > i{ display:block; height:100%; width:0%; background:var(--green); transition:width .25s ease; }
+  /* ---------- Toasts ---------- */
+  .toast-stack{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:1200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;}
+  .toast{pointer-events:auto;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:9px;box-shadow:var(--shadow);max-width:460px;text-align:center;opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .toast{color:#11151f;} }
+  .toast.error{background:var(--brick-deep);}
+  .toast.show{opacity:1;transform:translateY(0);}
 
-  /* ---------- Board layout ---------- */
-  .board{
-    margin-top:16px;
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap:16px;
-    align-items:start;
-  }
-  .col{ display:flex; flex-direction:column; gap:14px; }
+  /* ---------- Identity bar ---------- */
+  .idbar{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 20px;display:grid;grid-template-columns:1.3fr .9fr 1fr 1.3fr auto;gap:16px;align-items:end;}
+  .field label,.stat label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:600;margin-bottom:6px;}
+  .field input[type="text"]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14.5px;color:var(--ink);background:var(--paper);}
+  .field input:focus-visible,.cloudbar input:focus-visible,.cloudbar select:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .pathway-select{width:100%;border:1.5px solid var(--brick);border-radius:8px;padding:9px 34px 9px 11px;font-size:14.5px;font-weight:600;color:var(--brick-deep);background-color:var(--brick-wash);appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238f2c17'><path d='M5.5 7.5l4.5 4.5 4.5-4.5' stroke='%238f2c17' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 10px center;background-size:16px;}
+  .pathway-select:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .stat{text-align:right;min-width:128px;}
+  .stat .totalnum{font-size:26px;font-weight:600;color:var(--green);line-height:1;}
+  .stat .totalnum .of{font-size:14px;color:var(--ink-soft);font-weight:500;}
+  .stat .bar{height:6px;border-radius:4px;background:var(--line-soft);margin-top:8px;overflow:hidden;}
+  .stat .bar>i{display:block;height:100%;width:0%;background:var(--green);transition:width .25s ease;}
+  .ipnote{font-size:11.5px;font-weight:700;color:var(--amber);margin-top:6px;min-height:14px;}
+  .legend{margin-top:10px;font-size:12px;color:var(--ink-soft);display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:0 6px;}
+  .legend .lg{display:inline-flex;align-items:center;gap:6px;}
+  .legend .dot{width:14px;height:14px;border-radius:4px;display:inline-block;}
+  .legend .dot.d{background:var(--green);} .legend .dot.p{background:var(--amber);}
 
-  .panel{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    box-shadow: var(--shadow);
-    overflow:hidden;
-  }
-  .panel-head{
-    padding:11px 16px;
-    font-family:'Oswald', sans-serif;
-    font-size:13.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
-    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
-    color:#fff; background:var(--navy);
-  }
-  .panel-head .credits{ font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:11.5px; letter-spacing:.03em; opacity:.9; }
-  .panel-body{ padding:10px 8px; }
+  /* ---------- Board ---------- */
+  .board{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start;}
+  .col{display:flex;flex-direction:column;gap:14px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+  .panel-head{padding:11px 16px;font-family:'Oswald',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:baseline;justify-content:space-between;gap:10px;color:#fff;background:var(--navy);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .panel-head{color:#11151f;} }
+  :root[data-theme="dark"] .panel-head{color:#11151f;}
+  .panel-head.brick{background:var(--brick);}
+  .panel-head .credits{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11.5px;letter-spacing:.03em;opacity:.9;white-space:nowrap;}
+  .panel-body{padding:10px 8px;}
+  .panel-foot{padding:6px 16px 11px;font-size:11px;line-height:1.4;color:var(--ink-soft);border-top:1px solid var(--line-soft);}
+  .panel-foot b{font-weight:700;}
 
-  .row{
-    display:flex; align-items:flex-start; gap:10px;
-    padding:7px 8px; border-radius:8px;
-    cursor:pointer;
-  }
-  .row:hover{ background:var(--card-2); }
-  .row.done .rowtext{ color:var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--line); text-decoration-thickness:1.5px; }
+  .row{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;}
+  .row:hover{background:var(--card-2);}
+  .row:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .row.done .rowtext{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1.5px;}
+  .row.done .rowtext select,.row.done .rowtext input{text-decoration:none;}
+  .chk{position:relative;flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:5px;border:1.6px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;transition:background .12s ease,border-color .12s ease;}
+  .row.done .chk{background:var(--green);border-color:var(--green);}
+  .chk svg{position:absolute;width:12px;height:12px;opacity:0;transform:scale(.6);transition:opacity .1s ease,transform .1s ease;}
+  .chk svg.ipm{color:#fff;width:14px;height:14px;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chk svg.ipm{color:#11151f;} }
+  .row.done .chk svg.ck{opacity:1;transform:scale(1);}
+  .row.ip:not(.done) .chk{background:var(--amber);border-color:var(--amber);}
+  .row.ip:not(.done) .chk svg.ipm{opacity:1;transform:scale(1);}
+  .row.ip:not(.done) .rowtext{color:var(--ink-soft);}
+  .task-row .chk{border-radius:50%;}
+  .rowtext{font-size:13.6px;line-height:1.35;flex:1 1 auto;min-width:0;}
+  .rowtext.hasctl{display:flex;align-items:center;gap:6px;}
+  .rowtext .sem{color:var(--ink-soft);font-weight:500;}
+  .cn{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--ink-soft);}
+  .cn.dc{color:var(--focus);}
+  .row.ip .cn{color:var(--amber);}
+  .inf{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:6px;border-radius:50%;background:var(--brick-wash);color:var(--brick-deep);font-size:10px;font-weight:700;cursor:help;border:1px solid var(--brick);vertical-align:middle;text-decoration:none;}
+  .elective-input{width:100%;border:none;border-bottom:1px dashed var(--line);background:transparent;font-size:13.6px;color:var(--ink);padding:1px 2px;}
+  .elective-input:focus-visible{outline:none;border-bottom-color:var(--focus);}
+  .elective-input::placeholder{color:var(--ink-soft);opacity:.65;}
+  select.inline-select{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:13px;padding:4px 6px;}
+  .sub-label{padding:8px 16px 2px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:700;}
 
-  .chk{
-    flex:0 0 auto; width:18px; height:18px; margin-top:2px;
-    border-radius:5px; border:1.6px solid var(--line);
-    background:var(--paper);
-    display:flex; align-items:center; justify-content:center;
-    transition: background .12s ease, border-color .12s ease;
-  }
-  .row.done .chk{ background:var(--green); border-color:var(--green); }
-  .chk svg{ width:12px; height:12px; opacity:0; transform:scale(.6); transition:opacity .1s ease, transform .1s ease; }
-  .row.done .chk svg{ opacity:1; transform:scale(1); }
-  input.chk-native{ position:absolute; opacity:0; width:18px; height:18px; cursor:pointer; }
-  .chk-wrap{ position:relative; }
-  .row:focus-within .chk{ outline:2px solid var(--focus); outline-offset:2px; }
+  .goalbox{padding:10px 12px 6px;display:grid;gap:8px;}
+  .goalbox select,.goalbox input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;color:var(--ink);background:var(--paper);}
 
-  .rowtext{ font-size:13.6px; line-height:1.35; flex:1 1 auto; }
-  .rowtext .sem{ color: var(--ink-soft); font-weight:500; }
+  /* ---------- Pathway column ---------- */
+  .pathway-panel{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);}
+  .pathway-head{background:var(--brick);color:#fff8f5;padding:14px 16px 12px;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pathway-head{color:#1a0d09;} }
+  .pathway-head .eyebrow2{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85;}
+  .pathway-head h2{font-size:20px;font-weight:600;margin-top:2px;}
+  .pathway-body{padding:6px 8px 4px;}
+  .year-block+.year-block{margin-top:2px;}
+  .year-title{font-family:'Oswald',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brick-deep);padding:12px 8px 4px;display:flex;justify-content:space-between;align-items:baseline;}
+  .year-title .credits{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);font-weight:500;}
+  .cert-section{border-top:1px solid var(--line);margin-top:6px;}
+  .cert-head{background:var(--ink);color:var(--paper);padding:9px 16px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+  :root[data-theme="dark"] .cert-head{background:var(--card-2);color:var(--ink);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cert-head{background:var(--card-2);color:var(--ink);} }
+  .notes-section{border-top:1px solid var(--line);}
+  .notes-head{padding:9px 16px 0;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:600;}
+  .notes-area{width:100%;min-height:110px;border:none;resize:vertical;background:transparent;color:var(--ink);font-size:13px;padding:8px 16px 16px;font-family:inherit;}
+  .notes-area:focus-visible{outline:none;}
+  .empty-pathway{padding:22px 16px 26px;color:var(--ink-soft);font-size:13.5px;line-height:1.5;}
 
-  .row-input .rowtext{ display:flex; }
-  .elective-input{
-    flex:1 1 auto; border:none; border-bottom:1px dashed var(--line);
-    background:transparent; font-size:13.6px; color:var(--ink);
-    padding:1px 2px; font-family:inherit;
-  }
-  .elective-input:focus-visible{ outline:none; border-bottom-color: var(--focus); }
-  .elective-input::placeholder{ color:var(--ink-soft); opacity:.65; }
+  /* ---------- Dual / college credit ---------- */
+  .dual{padding:10px 14px 14px;}
+  .dual .sug{font-size:11.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .dual .sug button{margin:3px 6px 0 0;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer;}
+  .dual .ent{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;}
+  .dual .ent input,.dual .ent select{width:100%;min-width:0;font-size:12.5px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);}
+  .dual .ent .full{grid-column:1/3;}
+  .dual .ent .x{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--red);cursor:pointer;font-size:13px;line-height:1;padding:0;}
+  .dual .ent label{font-size:10.5px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:2px;}
+  .dual .tot{font-size:12.5px;font-weight:700;margin-top:6px;}
+  .dual .addb{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;}
 
-  select.inline-select{
-    flex:1 1 auto; border:1px solid var(--line); border-radius:6px;
-    background:var(--paper); color:var(--ink); font-size:13px; padding:4px 6px;
-  }
+  .footnote{margin-top:16px;font-size:12px;color:var(--ink-soft);line-height:1.65;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;}
+  .footnote b{color:var(--ink);}
 
-  .divider-label{
-    font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; font-weight:700;
-    color: var(--ink-soft); padding: 10px 10px 3px;
-  }
-
-  /* two sub-columns inside one requirements panel isn't used; core spans two panel columns instead */
-
-  /* ---------- Pathway (3rd column) ---------- */
-  .pathway-panel{
-    border:2px solid var(--ink);
-    border-radius:14px;
-    overflow:hidden;
-    background:var(--card);
-    box-shadow: var(--shadow);
-  }
-  .pathway-head{
-    background: var(--brick);
-    color:#fff8f5;
-    padding:14px 16px 12px;
-  }
-  .pathway-head .eyebrow2{
-    font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; opacity:.85;
-  }
-  .pathway-head h2{ font-size:20px; font-weight:600; margin-top:2px; }
-  .pathway-body{ padding: 6px 8px 4px; }
-  .year-block + .year-block{ margin-top:2px; }
-  .year-title{
-    font-family:'Oswald',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.04em;
-    text-transform:uppercase; color:var(--brick-deep);
-    padding: 12px 8px 4px;
-    display:flex; justify-content:space-between; align-items:baseline;
-  }
-  .year-title .credits{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); font-weight:500; }
-
-  .cert-section{ border-top:1px solid var(--line); margin-top:6px; }
-  .cert-head{
-    background:var(--ink); color:var(--paper);
-    padding:9px 16px; font-family:'Oswald',sans-serif; font-size:13px; font-weight:600;
-    letter-spacing:.06em; text-transform:uppercase;
-  }
-  :root[data-theme="dark"] .cert-head{ background:var(--card-2); color:var(--ink); }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cert-head{ background:var(--card-2); color:var(--ink); } }
-
-  .sub-label{ padding:8px 16px 2px; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); font-weight:700; }
-
-  .notes-section{ border-top:1px solid var(--line); }
-  .notes-head{ padding:9px 16px 0; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); font-weight:600; }
-  .notes-area{
-    width:100%; min-height:110px; border:none; resize:vertical;
-    background:transparent; color:var(--ink); font-size:13px; padding:8px 16px 16px;
-    font-family:inherit;
-  }
-  .notes-area:focus-visible{ outline:none; }
-
-  .empty-pathway{
-    padding:22px 16px 26px; color:var(--ink-soft); font-size:13.5px; line-height:1.5;
-  }
-
-  /* ---------- Additional requirements chips ---------- */
-  .task-row .chk{ border-radius:50%; }
-
-  /* ---------- Footer note ---------- */
-  .footnote{
-    margin-top:16px; font-size:12px; color:var(--ink-soft); line-height:1.6;
-    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px;
-  }
-  .footnote b{ color:var(--ink); }
-
-  @media (max-width: 980px){
-    .board{ grid-template-columns: 1fr; }
-    .idbar{ grid-template-columns: 1fr 1fr; }
-    .idbar .stat{ text-align:left; }
+  @media (max-width:980px){
+    .board{grid-template-columns:1fr;}
+    .idbar{grid-template-columns:1fr 1fr;}
+    .idbar .stat{text-align:left;}
   }
 
   /* ---------- Print ---------- */
-  @page{ size: portrait; margin: 0.2in; }
+  @page{size:portrait;margin:0.2in;}
   @media print{
-    *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important; }
-    html, body{ background:#fff; height:auto !important; }
-    .no-print{ display:none !important; }
-    .wrap{ padding:6px; max-width:none; width:1360px; }
-    .board{ grid-template-columns: 1fr 1fr 1fr; gap:8px; }
-    .panel, .pathway-panel, .idbar, .masthead{ box-shadow:none; break-inside:avoid; }
-    .masthead{ background:#1f3a68 !important; }
-    #printScaleOuter{ overflow:hidden; }
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}
+    html,body{background:#fff;height:auto!important;}
+    .no-print{display:none!important;}
+    .wrap{padding:6px;max-width:none;width:1360px;}
+    .board{grid-template-columns:1fr 1fr 1fr;gap:8px;}
+    .panel,.pathway-panel,.idbar,.masthead{box-shadow:none;break-inside:avoid;}
+    .masthead{background:#1f3a68!important;}
+    #printScaleOuter{overflow:hidden;}
   }
 </style>
-
+</head>
+<body>
 <div id="printScaleOuter">
 <div class="wrap">
 
   <div class="toast-stack no-print" id="toastStack"></div>
 
   <header class="masthead">
-    <div class="badge" aria-hidden="true">ITCA</div>
+    <div class="badge" id="badge" aria-hidden="true">ITCA</div>
     <div class="masthead-title">
-      <p class="eyebrow">Idaho Technical Career Academy</p>
-      <h1>ITCA Graduation Plan</h1>
-      <p class="org">Idaho graduation requirements &middot; Class of 2027 &middot; all CTE pathways</p>
+      <p class="eyebrow" id="eyebrow">Idaho Technical Career Academy</p>
+      <h1 id="title">ITCA Graduation Plan</h1>
+      <p class="org" id="subtitle"></p>
     </div>
     <div class="masthead-actions no-print">
       <button class="btn" id="loadBtn" type="button" title="Reopen a student's previously saved progress file">Load Progress</button>
@@ -445,10 +280,33 @@
     </div>
   </section>
 
+  <section class="cloudbar no-print" id="rosterBar">
+    <div class="cloud-label" id="rosterLbl">Roster</div>
+    <select id="schoolSel" aria-label="School" style="font-weight:700;min-width:210px;" hidden></select>
+    <div class="cloud-sub" id="rosterSub">Import a roster (CSV) to pre-fill every student's plan. The file stays in this browser and is never uploaded.</div>
+    <div class="cloud-actions">
+      <button class="sbtn secondary" id="dlBtn" type="button">Digital Literacy tracker</button>
+      <button class="sbtn secondary" id="templateBtn" type="button">CSV template</button>
+      <button class="sbtn" id="importBtn" type="button">Import roster CSV</button>
+    </div>
+    <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+  </section>
+
+  <section class="cloudbar no-print" id="pickerBar" hidden>
+    <div class="cloud-label">Student</div>
+    <input type="search" id="pickSearch" placeholder="Search by initial or last name…" autocomplete="off" aria-label="Search students">
+    <select id="pickClass" aria-label="Filter by class"></select>
+    <select id="pickStudent" aria-label="Choose student" style="flex:1 1 220px;"></select>
+  </section>
+
   <section class="idbar">
     <div class="field">
       <label for="studentName">Student (first initial + last name)</label>
       <input type="text" id="studentName" placeholder="e.g., J. Smith" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="classSel">Graduating class</label>
+      <select id="classSel" class="pathway-select"></select>
     </div>
     <div class="field">
       <label for="gradDate">Expected graduation date</label>
@@ -460,928 +318,929 @@
     </div>
     <div class="stat">
       <label>Core credits earned</label>
-      <div class="totalnum"><span id="coreTotal">0</span><span class="of"> / 46</span></div>
+      <div class="totalnum"><span id="coreTotal">0</span><span class="of" id="coreOf"> / 46</span></div>
       <div class="bar"><i id="coreBar"></i></div>
+      <div class="ipnote" id="coreIP"></div>
     </div>
   </section>
 
+  <p class="legend no-print"><span><b>Click a course:</b></span><span class="lg"><i class="dot d"></i> 1st click = credit earned</span><span class="lg"><i class="dot p"></i> 2nd click = currently enrolled (clock; not counted in credits earned)</span><span class="lg">3rd click = clear</span></p>
+
   <main class="board">
-    <!-- Column 1 -->
     <div class="col" id="col1"></div>
-    <!-- Column 2 -->
     <div class="col" id="col2"></div>
-    <!-- Column 3: pathway -->
     <div class="col" id="col3"></div>
   </main>
 
-  <p class="footnote">
-    Core credit structure follows Idaho graduation rule IDAPA 08.02.03.105 (English 8 &middot; Communications/Speech 1 &middot; Math 6 &middot; Science 6 &middot; Social Studies 5 &middot; Humanities/Fine Arts 2 &middot; Health 1 &middot; Digital Literacy 1 &middot; electives 16) for a <b>46-credit total</b>, matching the plan ITCA uses for the Class of 2027. Digital Literacy is marked <b>**</b> because the state rule applies it to students graduating after January&nbsp;1, 2028 &mdash; ITCA includes it now as a local requirement. Selecting a pathway on the right fills in that pathway's year-by-year coursework and industry certifications automatically; switching pathways clears pathway-specific checks but never touches your core progress or elective notes.
-  </p>
+  <p class="footnote" id="footnote"></p>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.52.1/dist/umd/supabase.js"></script>
+<script src="requirements.js"></script>
 <script>
 (function(){
+  const R = window.ITCA_REQUIREMENTS;
+  if (!R){ document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px;font-family:sans-serif">requirements.js did not load. Make sure it is in the same folder as index.html.</p>'); return; }
 
-  /* ---------------- Data ---------------- */
+  /* ---------------- utils ---------------- */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const IPM = '<svg class="ipm" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M10 6.5V10l2.4 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CHECK = '<svg class="ck" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 
-  const SCIENCE_OPTIONS = ["Choose course…","Earth Science","Physical Science","Physics","Biology","Lab Science","Chemistry","Anatomy & Physiology","Environmental Science","Forensics","Biotechnology","Principles of Plant Science (S1)","Principles of Plant Science (S2)","Principles of Livestock & Poultry Production (S1)","Principles of Livestock & Poultry Production (S2)","Other"];
-
-  // Core, non-pathway requirements. Every checkbox = 1 credit unless creditless:true.
-  const CORE_COL1 = [
-    { title:"English Language Arts", credits:8, rows:[
-      {t:"English 9", sem:"S1"}, {t:"English 9", sem:"S2"},
-      {t:"English 10", sem:"S1"}, {t:"English 10", sem:"S2"},
-      {t:"American Literature", sem:"S1"}, {t:"American Literature", sem:"S2"},
-      {t:"British & World Literature", sem:"S1"}, {t:"British & World Literature", sem:"S2"},
-    ]},
-    { title:"Mathematics", credits:6, rows:[
-      {t:"Integrated Mathematics I", sem:"S1"}, {t:"Integrated Mathematics I", sem:"S2"},
-      {t:"Integrated Mathematics II", sem:"S1"}, {t:"Integrated Mathematics II", sem:"S2"},
-      {t:"Math elective", select:["Choose course…","Pre-Calculus","Statistics","Trigonometry","Financial Math","Other"]},
-      {t:"Math elective", select:["Choose course…","Pre-Calculus","Statistics","Trigonometry","Financial Math","Other"]},
-    ]},
-    { title:"Science", credits:6, rows:[
-      {t:"Science course", select:SCIENCE_OPTIONS},
-      {t:"Science course", select:SCIENCE_OPTIONS},
-      {t:"Science course", select:SCIENCE_OPTIONS},
-      {t:"Science course", select:SCIENCE_OPTIONS},
-      {t:"Science course", select:SCIENCE_OPTIONS},
-      {t:"Science course", select:SCIENCE_OPTIONS},
-    ]},
-    { title:"Social Studies", credits:5, rows:[
-      {t:"US History", sem:"S1"}, {t:"US History", sem:"S2"},
-      {t:"US Government & Politics", sem:"S1"}, {t:"US Government & Politics", sem:"S2"},
-      {t:"US and Global Economics"},
-    ]},
-  ];
-
-  const CORE_COL2 = [
-    { title:"Fine Arts / World Language", credits:2, rows:[
-      {t:"Fine arts or world language", select:["Choose course…","Art","Music","Theatre","Dance","World Language I","World Language II","World History","Digital Arts"]},
-      {t:"Fine arts or world language", select:["Choose course…","Art","Music","Theatre","Dance","World Language I","World Language II","World History","Digital Arts"]},
-    ]},
-    { title:"Health", credits:1, rows:[ {t:"Health Science II"} ]},
-    { title:"Communications", credits:1, rows:[ {t:"Speech"} ]},
-    { title:"Digital Literacy **", credits:1, rows:[ {t:"Business Computer Applications/Digital Literacy"} ]},
-    { title:"Electives", credits:16, rows: Array.from({length:16}, (_,i)=>({ t:"Elective "+(i+1), input:true })) },
-    { title:"Additional Requirements", credits:0, rows:[
-      {t:"Future Readiness Project or Senior Project", creditless:true},
-      {t:"Civics Test", creditless:true},
-    ]},
-  ];
-
-  // Pathways: year blocks (courses only — no course codes) + certifications.
-  // Required-course sequence and optional-elective lists both sourced from
-  // ITCA's official 26-27 pathway flyers.
-  // Shared CTE elective options offered across every ITCA pathway.
-  const CTE_COMMON = [
-    {t:"CS Microsoft Applications 1", sem:"S1"},
-    {t:"CS Microsoft Applications 2", sem:"S2"},
-    {t:"Career Preparation I"},
-    {t:"Entrepreneurship"},
-    {t:"Accounting 1", sem:"S1"},
-    {t:"Accounting 2", sem:"S2"},
-    {t:"Internship 1"},
-    {t:"Apprenticeship 1"},
-    {t:"Work Experience 1", sem:"S1/S2"},
-  ];
-  // CTSOs ITCA offers, used by the CTE Diploma / CTSO membership section below.
-  const CTSOS = ["HOSA", "FFA", "BPA"];
-  // To earn a CTE Diploma a student must: complete a pathway, pass the State
-  // TSA course, and pass the Workplace Readiness Exam.
-  const CTE_DIPLOMA_REQS = ["Complete a Pathway", "Pass the State TSA Course", "Pass the Workplace Readiness Exam"];
-  const PATHWAYS = {
-    "agriculture": {
-      label: "Agriculture: Leadership & Communications",
-      years: [
-        { title:"Year 1", credits:"2 Credits", rows:[
-          {t:"Interpersonal Communications", sem:"S1"},
-          {t:"Principles of Agriculture", sem:"S2"},
-        ]},
-        { title:"Year 2", credits:"2/4 Credits", rows:[
-          {t:"Principles of Plant Science", sem:"S1"},
-          {t:"Principles of Plant Science", sem:"S2"},
-          {t:"Principles of Livestock & Poultry Production", sem:"S1"},
-          {t:"Principles of Livestock & Poultry Production", sem:"S2"},
-        ]},
-        { title:"Year 3", credits:"2 Credits", rows:[
-          {t:"Experiential Learning and SAE Programs", sem:"S1"},
-          {t:"Principles of Agriculture Communications & Leadership", sem:"S2"},
-        ]},
-        { title:"Optional Electives", credits:"", rows:[
-          {t:"PBL Entrepreneurship I", sem:"S1"},
-          ...CTE_COMMON,
-        ]},
-      ],
-      certs: [
-        "OSHA 10-Hour Certification",
-        "BASF Plant Science Certification",
-        "Elanco Animal Science Certification",
-        "Artificial Insemination Certification",
-        "Intuit QuickBooks Certified User",
-      ],
-    },
-    "business": {
-      label: "Business Management",
-      years: [
-        { title:"Year 1", credits:"2 Credits", rows:[
-          {t:"PBL Marketing", sem:"S1"},
-          {t:"Financial Literacy", sem:"S2"},
-        ]},
-        { title:"Year 2", credits:"2 Credits", rows:[
-          {t:"Introduction to Management", sem:"S1"},
-          {t:"Entrepreneurship with Certification Prep", sem:"S2"},
-        ]},
-        { title:"Optional Electives", credits:"", rows:[
-          {t:"PBL Entrepreneurship I", sem:"S1"},
-          ...CTE_COMMON,
-        ]},
-      ],
-      certs: [
-        "Entrepreneurship and Small Business (ESB) Certification",
-        "Microsoft Office Specialist: Word",
-        "Microsoft Office Specialist: Excel",
-        "Microsoft Office Specialist: PowerPoint",
-        "Intuit QuickBooks Certified User",
-      ],
-    },
-    "digital": {
-      label: "Digital Communications",
-      years: [
-        { title:"Year 1", credits:"2 Credits", rows:[
-          {t:"PBL Digital Arts I", sem:"S1"},
-          {t:"Digital Media: Photoshop", sem:"S2"},
-        ]},
-        { title:"Year 2", credits:"2 Credits", rows:[
-          {t:"Digital Media: Illustrator", sem:"S1"},
-          {t:"Digital Media: InDesign", sem:"S2"},
-        ]},
-        { title:"Optional Electives", credits:"", rows:[
-          {t:"Web Design", sem:"S1"},
-          {t:"Introduction to Digital Media", sem:"S2"},
-          ...CTE_COMMON,
-        ]},
-      ],
-      certs: [
-        "Adobe Photoshop",
-        "Adobe Illustrator",
-        "Adobe InDesign",
-        "Microsoft Office Specialist: Word",
-        "Microsoft Office Specialist: Excel",
-        "Microsoft Office Specialist: PowerPoint",
-      ],
-    },
-    "medical": {
-      label: "Medical Assisting",
-      years: [
-        { title:"Year 1", credits:"2 Credits", rows:[
-          {t:"Health Science II"},
-          {t:"Medical Terminology"},
-        ]},
-        { title:"Year 2", credits:"2/3 Credits", rows:[
-          {t:"Anatomy and Physiology", sem:"S1"},
-          {t:"Anatomy and Physiology", sem:"S2"},
-          {t:"Medical Office Procedures & Administration", sem:"S1"},
-        ]},
-        { title:"Year 3", credits:"3 Credits", rows:[
-          {t:"Clinical Medical Assisting", sem:"S1"},
-          {t:"Clinical Medical Assisting", sem:"S2"},
-          {t:"Electrocardiography", sem:"S2"},
-        ]},
-        { title:"Optional Electives", credits:"", rows:[
-          ...CTE_COMMON,
-        ]},
-      ],
-      certs: [
-        "NHA Certified Clinical Medical Assistant (CCMA)",
-        "NHA Certified Electrocardiography Technician (CET)",
-        "NHA Certified Medical Administrative Assistant (CMAA)",
-        "Microsoft Office Specialist: Word",
-        "Microsoft Office Specialist: Excel",
-        "Microsoft Office Specialist: PowerPoint",
-        "Intuit QuickBooks Certified User",
-      ],
-    },
-    "pharmacy": {
-      label: "Pharmacy Technician",
-      years: [
-        { title:"Year 1", credits:"2 Credits", rows:[
-          {t:"Health Science II"},
-          {t:"Medical Terminology"},
-        ]},
-        { title:"Year 2", credits:"2/3 Credits", rows:[
-          {t:"Anatomy and Physiology", sem:"S1"},
-          {t:"Anatomy and Physiology", sem:"S2"},
-          {t:"Medical Office Procedures & Administration", sem:"S1"},
-        ]},
-        { title:"Year 3", credits:"3 Credits", rows:[
-          {t:"Pharmacy Technician", sem:"S1"},
-          {t:"Pharmacy Technician", sem:"S2"},
-        ]},
-        { title:"Optional Electives", credits:"", rows:[
-          ...CTE_COMMON,
-        ]},
-      ],
-      certs: [
-        "NHA Certified Pharmacy Technician (ExCPT)",
-        "Microsoft Office Specialist: Word",
-        "Microsoft Office Specialist: Excel",
-        "Microsoft Office Specialist: PowerPoint",
-        "Intuit QuickBooks Certified User",
-      ],
-    },
-  };
-
-  /* ---------------- Storage (in-memory only) ---------------- */
-  const state = { core: {}, pathway: {}, electives: {}, cte: {}, notes: "", name:"", date:"", pathwayKey:"", electiveAssignments: {}, healthLinks: {}, commLinks: {} };
-
-  /* ---------------- Toasts & confirm dialog ----------------
-     Replace window.alert()/confirm(): those native dialogs pause the whole
-     page (and can hang some kiosk/automated browsers), and they look out of
-     place next to this tool's own styled UI. */
-  function showToast(message, opts){
-    const isError = opts && opts.error;
-    const stack = document.getElementById('toastStack');
-    if (!stack){ if (isError) console.error(message); return; }
+  function toast(msg, isErr){
     const el = document.createElement('div');
-    el.className = 'toast' + (isError ? ' error' : '');
-    el.textContent = message;
-    stack.appendChild(el);
-    requestAnimationFrame(()=>{ el.classList.add('show'); });
-    setTimeout(()=>{
-      el.classList.remove('show');
-      setTimeout(()=>{ el.remove(); }, 220);
-    }, isError ? 5200 : 3400);
+    el.className = 'toast'+(isErr?' error':''); el.textContent = msg;
+    $('toastStack').appendChild(el);
+    requestAnimationFrame(()=>el.classList.add('show'));
+    setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(),220); }, isErr?5200:3400);
   }
-
-  function showConfirm(message, opts){
-    const okLabel = (opts && opts.okLabel) || 'OK';
-    return new Promise(function(resolve){
-      const overlay = document.createElement('div');
-      overlay.className = 'modal-overlay';
-      overlay.innerHTML =
-        '<div class="modal-card confirm-card">' +
-          '<div class="confirm-body">' + escapeHtml(message) + '</div>' +
-          '<div class="confirm-actions">' +
-            '<button class="cloud-btn secondary" id="confirmCancel" type="button">Cancel</button>' +
-            '<button class="cloud-btn" id="confirmOk" type="button">' + escapeHtml(okLabel) + '</button>' +
-          '</div>' +
-        '</div>';
-      document.body.appendChild(overlay);
-      const finish = function(val){ overlay.remove(); resolve(val); };
-      overlay.querySelector('#confirmCancel').addEventListener('click', function(){ finish(false); });
-      overlay.querySelector('#confirmOk').addEventListener('click', function(){ finish(true); });
-      overlay.addEventListener('click', function(e){ if (e.target === overlay) finish(false); });
-      document.addEventListener('keydown', function esc(e){
-        if (e.key === 'Escape'){ document.removeEventListener('keydown', esc); finish(false); }
-      });
-      overlay.querySelector('#confirmOk').focus();
+  function confirmBox(msg, okLabel){
+    return new Promise(res=>{
+      const o = document.createElement('div'); o.className='modal-overlay';
+      o.innerHTML = '<div class="modal-card confirm-card"><div class="confirm-body">'+esc(msg)+'</div><div class="confirm-actions"><button class="cloud-btn secondary" id="cNo" type="button">Cancel</button><button class="cloud-btn" id="cYes" type="button">'+esc(okLabel||'OK')+'</button></div></div>';
+      document.body.appendChild(o);
+      const done = v=>{ o.remove(); document.removeEventListener('keydown',k); res(v); };
+      const k = e=>{ if(e.key==='Escape') done(false); };
+      document.addEventListener('keydown',k);
+      o.querySelector('#cNo').onclick=()=>done(false);
+      o.querySelector('#cYes').onclick=()=>done(true);
+      o.addEventListener('click',e=>{ if(e.target===o) done(false); });
+      o.querySelector('#cYes').focus();
     });
   }
-
-  function escapeHtml(str){
-    return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-    });
+  /* FERPA: names are always shown as first initial + last name (e.g. "J. Smith"). */
+  function initialName(v){
+    const t = String(v||'').trim().replace(/\s+/g,' ');
+    if(!t) return '';
+    if(t.indexOf(',')!==-1){ const p=t.split(','); return initialName(p.slice(1).join(' ')+' '+p[0]); }
+    const parts = t.split(' ');
+    if(parts.length===1) return parts[0];
+    return parts[0].replace(/\./g,'').charAt(0).toUpperCase()+'. '+parts.slice(1).join(' ');
+  }
+  const stem = n => (String(n||'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')) || 'student';
+  function downloadText(name, text, type){
+    const blob = new Blob([text],{type:type||'text/plain'}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   }
 
-  /* ---------------- Render helpers ---------------- */
-  const checkSvg = '<svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* ---------------- schools ---------------- */
+  const SCHOOLS = R.schools || [{key:'ITCA',name:'Idaho Technical Career Academy',short:'ITCA'}];
+  let school = R.defaultSchool || SCHOOLS[0].key;
+  const schoolInfo = k => SCHOOLS.find(x=>x.key===k) || SCHOOLS[0];
+  const PATHWAYS = R.pathways || {};
 
-  function rowKey(prefix, groupTitle, idx){ return prefix+"::"+groupTitle+"::"+idx; }
+  /* ---------------- plan state ----------------
+     core:  { 'ela|0': {done, ip, val}, ... }   credit rows
+     pw:    pathway course / certification checks
+     cte:   CTE Diploma + CTSO checks
+     extra / adv:  creditless requirement checks and advanced opportunities */
+  function newPlan(){
+    const c = R.defaultClass||R.classes[0];
+    return { school:school, name:'', classYear:c, gradDate:'May '+c, goal:'', interest:'', notes:'',
+      core:{}, extra:{}, adv:{}, inferred:{}, dual:[], courses:{},
+      pathwayKey:'', pw:{}, cte:{}, electiveAssignments:{}, electivePrev:{}, healthLinks:{}, commLinks:{} };
+  }
+  let plan = newPlan();
+  let roster = [];        // in memory only
+  let current = -1;       // index in roster, -1 = standalone plan
 
-  /* ---------------- Pathway course -> Elective credit linking ----------------
-     Checking a pathway (Year N) or Optional Elective course fills it into the
-     first open slot in the core Electives group and counts it toward the
-     16 elective credits automatically, same as any other completed elective. */
-  const ELECTIVE_COUNT = 16;
-  function electiveKeyForIndex(idx){ return rowKey('core', 'Electives', idx); }
-
-  function findFreeElectiveSlot(){
-    for (let i = 0; i < ELECTIVE_COUNT; i++){
-      const v = state.core[electiveKeyForIndex(i)];
-      if (!v || !v.val) return i;
+  /* ---------------- requirement helpers ---------------- */
+  const visible = (item, cls) => !((item.minClass && cls < item.minClass) || (item.maxClass && cls > item.maxClass));
+  const visiblePanels = cls => R.panels.filter(p=>visible(p,cls));
+  const panelById = id => R.panels.find(p=>p.id===id);
+  function panelCredits(p, cls){
+    if (p.fill === 'remaining'){
+      const used = visiblePanels(cls).filter(q=>q.fill!=='remaining').reduce((a,q)=>a+q.credits,0);
+      return R.totalCredits - used;
     }
-    return -1;
+    return p.credits;
   }
-
-  function assignElectiveFromPathway(pwKey, courseText){
-    if (state.electiveAssignments[pwKey] !== undefined) return;
-    const idx = findFreeElectiveSlot();
-    if (idx === -1) return; // all 16 elective slots already in use
-    state.core[electiveKeyForIndex(idx)] = { val: courseText, done: true };
-    state.electiveAssignments[pwKey] = idx;
+  function panelRows(p, cls){
+    if (p.fill === 'remaining') return Array.from({length:panelCredits(p,cls)}, (_,i)=>({t:'Elective '+(i+1), input:true}));
+    return p.rows;
   }
-
-  function unassignElectiveFromPathway(pwKey){
-    const idx = state.electiveAssignments[pwKey];
-    if (idx === undefined) return;
-    delete state.core[electiveKeyForIndex(idx)];
-    delete state.electiveAssignments[pwKey];
-  }
-
-  function clearAllPathwayElectiveAssignments(){
-    Object.keys(state.electiveAssignments).forEach(pwKey=>{
-      delete state.core[electiveKeyForIndex(state.electiveAssignments[pwKey])];
+  const ck = (p,i) => p.id+'|'+i;
+  function earned(){
+    let n = 0;
+    visiblePanels(plan.classYear).forEach(p=>{
+      panelRows(p, plan.classYear).forEach((_,i)=>{ const v = plan.core[ck(p,i)]; if (v && v.done) n++; });
     });
-    state.electiveAssignments = {};
-    state.healthLinks = {};
-    state.core[HEALTH_KEY] = false;
-    state.commLinks = {};
-    state.core[COMM_KEY] = false;
+    return n;
+  }
+  function inProgressCount(){
+    let n = 0;
+    visiblePanels(plan.classYear).forEach(p=>{
+      panelRows(p, plan.classYear).forEach((_,i)=>{ const v = plan.core[ck(p,i)]; if (v && v.ip && !v.done) n++; });
+    });
+    return n;
+  }
+  function updateTotals(){
+    const n = earned(), ipn = inProgressCount();
+    $('coreTotal').textContent = n;
+    $('coreOf').textContent = ' / '+R.totalCredits;
+    $('coreBar').style.width = Math.min(100, Math.round(n/R.totalCredits*100))+'%';
+    $('coreIP').textContent = ipn ? '+ '+ipn+' in progress (not counted)' : '';
   }
 
-  /* Health Science II is a named core requirement, not a generic elective --
-     checking it (or its pathway equivalent)
-     in the pathway column checks off the core Health Science II row directly
-     instead of consuming an Elective slot. */
-  const HEALTH_KEY = rowKey('core', 'Health', 0);
-  function isHealthScienceCourse(courseText){
-    return typeof courseText === 'string' && courseText.indexOf('Health Science II') === 0;
+  /* ---------------- older save files / database records ----------------
+     Earlier versions stored core rows as 'core::Title::index' with true/false values and
+     had no class year. These helpers convert them so every old plan still opens. */
+  const LEGACY_TITLES = {'English Language Arts':'ela','Mathematics':'math','Science':'science','Social Studies':'social','Fine Arts / World Language':'arts','Health':'health','Communications':'speech','Digital Literacy **':'digital','Digital Literacy':'digital','Electives':'electives'};
+  function normVal(v){
+    if (v === true) return {done:true};
+    if (!v || typeof v !== 'object') return null;
+    const o = {}; if (v.done) o.done = true; if (v.ip) o.ip = true;
+    if (v.val && v.val !== 'Choose course…') o.val = v.val;
+    return (o.done||o.ip||o.val) ? o : null;
   }
-  function assignHealthFromPathway(pwKey){
-    state.healthLinks[pwKey] = true;
-    state.core[HEALTH_KEY] = true;
+  function normMap(m){ const out = {}; Object.keys(m||{}).forEach(k=>{ const v = normVal(m[k]); if (v) out[k]=v; }); return out; }
+  function yearFrom(text, fallback){
+    const m = String(text||'').match(/(20\d\d)/);
+    const y = m ? parseInt(m[1],10) : NaN;
+    return R.classes.indexOf(y)!==-1 ? y : fallback;
   }
-  function unassignHealthFromPathway(pwKey){
-    delete state.healthLinks[pwKey];
-    state.core[HEALTH_KEY] = Object.keys(state.healthLinks).length > 0;
+  function migrateState(s, gradDate){
+    s = s || {};
+    const out = {};
+    out.classYear = R.classes.indexOf(s.classYear)!==-1 ? s.classYear : yearFrom(gradDate, R.defaultClass||R.classes[0]);
+    const legacyAdd = [];
+    out.core = {};
+    Object.keys(s.core||{}).forEach(k=>{
+      const v = s.core[k];
+      if (k.indexOf('::')!==-1){
+        const parts = k.split('::'); const title = parts[1], idx = parts[2];
+        if (title === 'Additional Requirements'){ if (normVal(v) && normVal(v).done) legacyAdd.push(parseInt(idx,10)); return; }
+        const id = LEGACY_TITLES[title]; if (!id) return;
+        const nv = normVal(v); if (nv) out.core[id+'|'+idx] = nv;
+      } else { const nv = normVal(v); if (nv) out.core[k] = nv; }
+    });
+    out.extra = normMap(s.extra);
+    // legacy "Additional Requirements" rows: 0 = project, 1 = civics test
+    legacyAdd.forEach(i=>{
+      const pat = i===0 ? /project/i : /civics/i;
+      const a = R.additional.find(x=>pat.test(x.t) && visible(x,out.classYear));
+      if (a) out.extra['add|'+a.t] = {done:true};
+    });
+    out.adv = normMap(s.adv);
+    out.pw = normMap(s.pw || s.pathway);
+    out.cte = normMap(s.cte);
+    out.pathwayKey = s.pathwayKey || '';
+    out.notes = s.notes || '';
+    out.goal = s.goal || '';
+    out.interest = s.interest || '';
+    out.dual = Array.isArray(s.dual) ? s.dual : [];
+    out.courses = s.courses || {};
+    out.inferred = s.inferred || {};
+    out.electiveAssignments = s.electiveAssignments || {};
+    out.electivePrev = s.electivePrev || {};
+    out.healthLinks = {}; Object.keys(s.healthLinks||{}).forEach(k=>{ out.healthLinks[k] = s.healthLinks[k]===true ? 'done' : s.healthLinks[k]; });
+    out.commLinks = {}; Object.keys(s.commLinks||{}).forEach(k=>{ out.commLinks[k] = s.commLinks[k]===true ? 'done' : s.commLinks[k]; });
+    return out;
+  }
+  function planState(){
+    return { classYear:plan.classYear, core:plan.core, pw:plan.pw, cte:plan.cte, extra:plan.extra, adv:plan.adv,
+      notes:plan.notes, goal:plan.goal, interest:plan.interest, dual:plan.dual, courses:plan.courses, inferred:plan.inferred,
+      pathwayKey:plan.pathwayKey, electiveAssignments:plan.electiveAssignments, electivePrev:plan.electivePrev,
+      healthLinks:plan.healthLinks, commLinks:plan.commLinks };
+  }
+  function openPlanFrom(state, studentName, gradDate, pathwayKey){
+    const s = migrateState(state, gradDate);
+    const p = Object.assign(newPlan(), s);
+    p.school = school; p.name = initialName(studentName); p.gradDate = gradDate || ('May '+p.classYear);
+    if (!p.pathwayKey && pathwayKey) p.pathwayKey = pathwayKey;
+    if (p.pathwayKey && !PATHWAYS[p.pathwayKey]) p.pathwayKey = '';
+    plan = p; current = -1; cloudId = null;
+    renderAll();
   }
 
-  /* Interpersonal Communications (Agriculture pathway, Year 1) is likewise a
-     named match for the core Communications/Speech requirement -- checking it
-     checks off the core Speech row directly instead of consuming an Elective slot. */
-  const COMM_KEY = rowKey('core', 'Communications', 0);
-  function isInterpersonalCommunicationsCourse(courseText){
-    return typeof courseText === 'string' && courseText.indexOf('Interpersonal Communications') === 0;
+  /* ---------------- Stride course names + dual credit ---------------- */
+  const REQNAME = {ela:['English'], speech:['Speech'], math:['Math'], science:['Science'], social:['Social Studies'], arts:['Fine Arts or World Languages','Humanities'], health:['Health'], digital:['Digital Literacy'], electives:['Electives']};
+  const isDual = n => /(^|\W)DC\b|\(CWI\)|\bcollege\b|early college|\bdual\b|^\*/i.test(String(n));
+  function courseInfo(pid){
+    if (plan.courses && plan.courses[pid]) return plan.courses[pid];
+    const rq = plan.source && plan.source.requirements; if(!rq) return null;
+    for (const nm of (REQNAME[pid]||[])){ if (rq[nm]) return {c:rq[nm].completed||[], p:rq[nm].inProgressCourses||[]}; }
+    return null;
   }
-  function assignCommFromPathway(pwKey){
-    state.commLinks[pwKey] = true;
-    state.core[COMM_KEY] = true;
+  function allCourseNames(){
+    const out=[]; Object.keys(REQNAME).forEach(pid=>{ const ci=courseInfo(pid); if(ci) ci.c.concat(ci.p).forEach(n=>{ if(out.indexOf(n)===-1) out.push(n); }); });
+    return out;
   }
-  function unassignCommFromPathway(pwKey){
-    delete state.commLinks[pwKey];
-    state.core[COMM_KEY] = Object.keys(state.commLinks).length > 0;
+  function renderDual(host){
+    host.innerHTML='';
+    if(!Array.isArray(plan.dual)) plan.dual=[];
+    const wrap=document.createElement('div'); wrap.className='dual';
+    const used = new Set(plan.dual.map(e=>(e.course||'').toLowerCase()));
+    const sug = allCourseNames().filter(isDual).filter(n=>!used.has(n.toLowerCase()));
+    if (sug.length){
+      const d=document.createElement('div'); d.className='sug no-print';
+      d.innerHTML='<b>Possible dual/college courses in the Stride report</b> (names only &mdash; verify, then add):<br>';
+      sug.forEach(n=>{ const b=document.createElement('button'); b.type='button'; b.textContent='+ '+n; b.addEventListener('click',()=>{ plan.dual.push({course:n,inst:'',type:'Dual credit',cc:'',hs:''}); renderDual(host); }); d.appendChild(b); });
+      wrap.appendChild(d);
+    }
+    const TYPES=['Dual credit','Early college','Concurrent enrollment','Other college credit'];
+    const tot=document.createElement('div'); tot.className='tot';
+    const upd=()=>{ let cc=0,hs=0; plan.dual.forEach(e=>{ cc+=parseFloat(e.cc)||0; hs+=parseFloat(e.hs)||0; }); tot.textContent='College credits: '+(Math.round(cc*100)/100)+'  ·  HS credits from these: '+(Math.round(hs*100)/100); };
+    plan.dual.forEach((e,i)=>{
+      const box=document.createElement('div'); box.className='ent';
+      const f=(lbl,key,cls,type)=>{ const w=document.createElement('div'); if(cls) w.className=cls; const l=document.createElement('label'); l.textContent=lbl; w.appendChild(l);
+        const inp=document.createElement('input'); inp.type=type||'text'; if(type==='number'){inp.step='0.5';inp.min='0';} inp.value=e[key]||''; inp.setAttribute('aria-label',lbl);
+        inp.addEventListener('input',()=>{ e[key]=inp.value; upd(); }); w.appendChild(inp); return w; };
+      box.appendChild(f('Course','course','full'));
+      box.appendChild(f('College / institution','inst'));
+      const tw=document.createElement('div'); const tl=document.createElement('label'); tl.textContent='Type'; tw.appendChild(tl);
+      const ts=document.createElement('select'); ts.setAttribute('aria-label','Type'); TYPES.forEach(t=>{const o=document.createElement('option');o.textContent=t;ts.appendChild(o);}); ts.value=TYPES.indexOf(e.type)>-1?e.type:TYPES[0]; e.type=ts.value; ts.addEventListener('change',()=>{e.type=ts.value;}); tw.appendChild(ts); box.appendChild(tw);
+      box.appendChild(f('College credits','cc','','number'));
+      box.appendChild(f('HS credits earned','hs','','number'));
+      const x=document.createElement('button'); x.type='button'; x.className='x no-print'; x.textContent='×'; x.title='Remove this entry'; x.setAttribute('aria-label','Remove entry'); x.addEventListener('click',()=>{ plan.dual.splice(i,1); renderDual(host); });
+      box.appendChild(x); wrap.appendChild(box);
+    });
+    const add=document.createElement('button'); add.type='button'; add.className='addb no-print'; add.textContent='+ Add dual / college credit'; add.addEventListener('click',()=>{ plan.dual.push({course:'',inst:'',type:'Dual credit',cc:'',hs:''}); renderDual(host); });
+    wrap.appendChild(add); upd(); wrap.appendChild(tot);
+    const note=document.createElement('div'); note.className='sug no-print'; note.style.marginTop='6px'; note.textContent='Counselor entries are for tracking only and do not change the credits-earned total. Use Save Progress to keep them.'; wrap.appendChild(note);
+    host.appendChild(wrap);
   }
 
-  function buildRow(key, item, store){
+  /* ---------------- pathway courses -> core rows ----------------
+     Marking a pathway (Year N / Optional Elective) course earned or in progress places it in the
+     first open Electives row. Health Science II fills the core Health row and Interpersonal
+     Communications fills the core Speech row instead of using an elective. */
+  const isHealthCourse = t => typeof t==='string' && t.indexOf('Health Science II')===0;
+  const isCommCourse = t => typeof t==='string' && t.indexOf('Interpersonal Communications')===0;
+  const elecPanel = () => R.panels.find(p=>p.fill==='remaining');
+  const elecCount = () => { const p = elecPanel(); return (p && visible(p,plan.classYear)) ? panelCredits(p,plan.classYear) : 0; };
+  const elKey = i => 'electives|'+i;
+  const stOf = v => v && v.done ? 'done' : (v && v.ip ? 'ip' : null);
+  const mark = (st,val) => { const o = st==='done' ? {done:true} : {ip:true}; if (val) o.val = val; return o; };
+
+  function assignElective(pwKey, text, st){
+    const n = elecCount(); if (!n) return;
+    const cur = plan.electiveAssignments[pwKey];
+    if (cur !== undefined){ plan.core[elKey(cur)] = mark(st,text); return; }
+    let idx = -1;
+    for (let i=0;i<n;i++){ const v = plan.core[elKey(i)]; if (!v || (!v.val && !v.done && !v.ip)){ idx=i; break; } }
+    if (idx<0) for (let i=0;i<n;i++){ const v = plan.core[elKey(i)]; if (!v || !v.val){ idx=i; break; } }
+    if (idx<0) return;
+    plan.electivePrev[pwKey] = plan.core[elKey(idx)] || null;
+    plan.core[elKey(idx)] = mark(st,text);
+    plan.electiveAssignments[pwKey] = idx;
+    delete plan.inferred[elKey(idx)];
+  }
+  function unassignElective(pwKey){
+    const idx = plan.electiveAssignments[pwKey]; if (idx===undefined) return;
+    const prev = plan.electivePrev[pwKey];
+    if (prev) plan.core[elKey(idx)] = prev; else delete plan.core[elKey(idx)];
+    delete plan.electiveAssignments[pwKey]; delete plan.electivePrev[pwKey];
+  }
+  function applyLinked(pid, links){
+    const k = pid+'|0', sts = Object.keys(links).map(x=>links[x]);
+    if (sts.indexOf('done')>-1) plan.core[k] = {done:true};
+    else if (sts.indexOf('ip')>-1) plan.core[k] = {ip:true};
+    else delete plan.core[k];
+    delete plan.inferred[k];
+  }
+  function linkPathway(pwKey, text, v){
+    const st = stOf(v);
+    if (isHealthCourse(text)){ if (st) plan.healthLinks[pwKey]=st; else delete plan.healthLinks[pwKey]; applyLinked('health', plan.healthLinks); }
+    else if (isCommCourse(text)){ if (st) plan.commLinks[pwKey]=st; else delete plan.commLinks[pwKey]; applyLinked('speech', plan.commLinks); }
+    else { if (st) assignElective(pwKey, text, st); else unassignElective(pwKey); }
+  }
+  function clearPathwayLinks(){
+    Object.keys(plan.electiveAssignments).forEach(unassignElective);
+    plan.electiveAssignments = {}; plan.electivePrev = {};
+    if (Object.keys(plan.healthLinks).length){ plan.healthLinks = {}; applyLinked('health', {}); }
+    if (Object.keys(plan.commLinks).length){ plan.commLinks = {}; applyLinked('speech', {}); }
+  }
+
+  /* ---------------- rows ---------------- */
+  function mkRow(item, get, set, opts){
+    opts = opts||{};
     const row = document.createElement('div');
-    row.className = 'row' + (item.creditless ? ' task-row' : '');
-
-    if (item.select) {
-      row.classList.add('row-input');
-      const wrap = document.createElement('div');
-      wrap.className = 'chk-wrap';
-      const box = document.createElement('span'); box.className='chk'; box.innerHTML = checkSvg;
-      wrap.appendChild(box);
-      row.appendChild(wrap);
-      const text = document.createElement('div'); text.className = 'rowtext';
-      const sel = document.createElement('select'); sel.className = 'inline-select';
-      item.select.forEach(opt=>{ const o=document.createElement('option'); o.textContent=opt; sel.appendChild(o); });
-      sel.value = store[key] && store[key].val || item.select[0];
-      sel.addEventListener('change', ()=>{ store[key] = store[key]||{}; store[key].val = sel.value; });
-      text.appendChild(sel);
-      row.appendChild(text);
-      row.addEventListener('click', (e)=>{ if(e.target===sel) return; toggle(); });
-      const toggle = ()=>{
-        store[key] = store[key] || {};
-        store[key].done = !store[key].done;
-        row.classList.toggle('done', !!store[key].done);
-        updateTotals();
-      };
-      if (store[key] && store[key].done) row.classList.add('done');
-      return row;
-    }
-
-    if (item.input) {
-      row.classList.add('row-input');
-      const wrap = document.createElement('div');
-      wrap.className = 'chk-wrap';
-      const box = document.createElement('span'); box.className='chk'; box.innerHTML = checkSvg;
-      wrap.appendChild(box);
-      row.appendChild(wrap);
-      const text = document.createElement('div'); text.className = 'rowtext';
-      const inp = document.createElement('input'); inp.type='text'; inp.className='elective-input';
-      inp.placeholder = item.t; inp.value = (store[key]&&store[key].val) || '';
-      inp.addEventListener('input', ()=>{ store[key]=store[key]||{}; store[key].val = inp.value; });
-      text.appendChild(inp);
-      row.appendChild(text);
-      const toggle = ()=>{
-        store[key] = store[key] || {};
-        store[key].done = !store[key].done;
-        row.classList.toggle('done', !!store[key].done);
-        updateTotals();
-      };
-      row.addEventListener('click', (e)=>{ if(e.target===inp) return; toggle(); });
-      if (store[key] && store[key].done) row.classList.add('done');
-      return row;
-    }
-
-    // plain checkbox row
-    const wrap = document.createElement('div'); wrap.className='chk-wrap';
-    const box = document.createElement('span'); box.className='chk'; box.innerHTML = checkSvg;
-    wrap.appendChild(box);
-    row.appendChild(wrap);
-    const text = document.createElement('div'); text.className='rowtext';
-    text.innerHTML = item.t + (item.sem ? ' <span class="sem">('+item.sem+')</span>' : '');
-    row.appendChild(text);
-
+    row.className = 'row'+(opts.task?' task-row':'');
+    const v = get();
+    if (opts.cname && v && !v.val && (v.done||v.ip) && (item.options||item.input)) v.val = opts.cname;
+    if (v && v.done) row.classList.add('done');
+    if (v && v.ip && !v.done) row.classList.add('ip');
+    const box = '<span class="chk">'+CHECK+IPM+'</span>';
+    const twoState = !!(opts.task || opts.two);
     const toggle = ()=>{
-      store[key] = !store[key];
-      row.classList.toggle('done', !!store[key]);
-      if (key.indexOf('pw:') === 0){
-        // A pathway (Year N) or Optional Elective course was checked/unchecked:
-        // Health Science II checks off the core Health Science II row directly;
-        // Interpersonal Communications checks off the core Speech row directly;
-        // everything else syncs into the core Electives group. Re-render that column either way.
-        if (isHealthScienceCourse(item.t)){
-          if (store[key]) assignHealthFromPathway(key);
-          else unassignHealthFromPathway(key);
-        } else if (isInterpersonalCommunicationsCourse(item.t)){
-          if (store[key]) assignCommFromPathway(key);
-          else unassignCommFromPathway(key);
-        } else {
-          if (store[key]) assignElectiveFromPathway(key, item.t);
-          else unassignElectiveFromPathway(key);
-        }
-        renderCore();
-      } else {
-        updateTotals();
-      }
+      const cur = get()||{};
+      if (twoState){ cur.done = !cur.done; cur.ip = false; }
+      else if (cur.done){ cur.done = false; cur.ip = true; }
+      else if (cur.ip){ cur.ip = false; }
+      else { cur.done = true; }
+      set(cur);
+      row.classList.toggle('done', !!cur.done); row.classList.toggle('ip', !!cur.ip && !cur.done);
+      row.setAttribute('aria-checked', cur.done?'true':(cur.ip?'mixed':'false'));
+      if (opts.after) opts.after();
     };
-    row.addEventListener('click', toggle);
-    row.tabIndex = 0;
-    row.setAttribute('role','checkbox');
-    row.setAttribute('aria-checked', store[key] ? 'true':'false');
-    row.addEventListener('keydown', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); row.setAttribute('aria-checked', store[key]?'true':'false'); } });
-
-    if (store[key]) row.classList.add('done');
+    let ctl = null;
+    if (item.options || item.input){
+      row.innerHTML = box+'<div class="rowtext"></div>';
+      const holder = row.querySelector('.rowtext'); holder.classList.add('hasctl');
+      if (item.options){
+        ctl = document.createElement('select'); ctl.className='inline-select';
+        ctl.setAttribute('aria-label', item.t);
+        const o0 = document.createElement('option'); o0.value=''; o0.textContent='Choose course…'; ctl.appendChild(o0);
+        item.options.forEach(op=>{ const o=document.createElement('option'); o.value=op; o.textContent=op; ctl.appendChild(o); });
+        if (v && v.val && item.options.indexOf(v.val)===-1){ const ox=document.createElement('option'); ox.value=v.val; ox.textContent=v.val; ctl.appendChild(ox); }
+        ctl.value = (v && v.val) || '';
+      } else {
+        ctl = document.createElement('input'); ctl.type='text'; ctl.className='elective-input';
+        ctl.placeholder = item.t; ctl.value = (v && v.val) || '';
+        ctl.setAttribute('aria-label', item.t);
+      }
+      ctl.addEventListener(item.options?'change':'input', ()=>{ const cur = get()||{}; cur.val = ctl.value; set(cur); });
+      holder.appendChild(ctl);
+    } else {
+      row.innerHTML = box+'<div class="rowtext">'+esc(item.t)+(opts.cname?' <span class="cn'+(isDual(opts.cname)?' dc':'')+'">'+esc(opts.cname)+'</span>':'')+(item.sem?' <span class="sem">('+esc(item.sem)+')</span>':'')+'</div>';
+    }
+    row.addEventListener('click', e=>{ if (ctl && e.target===ctl) return; toggle(); });
+    row.tabIndex = 0; row.setAttribute('role','checkbox');
+    row.setAttribute('aria-checked', v&&v.done?'true':(v&&v.ip?'mixed':'false'));
+    row.addEventListener('keydown', e=>{ if (ctl && e.target===ctl) return; if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); }});
+    if (opts.inferredKey && v && (v.done||v.ip) && plan.inferred[opts.inferredKey]){
+      const i = document.createElement('span'); i.className='inf'; i.textContent='i';
+      i.title = 'Filled from the imported credit total, not from a matched course. Verify with the transcript.';
+      row.querySelector('.rowtext').appendChild(i);
+    }
     return row;
   }
 
-  function buildPanel(group, keyPrefix, store){
+  function buildPanel(p){
+    const cls = plan.classYear;
     const panel = document.createElement('section'); panel.className='panel';
-    const head = document.createElement('div'); head.className='panel-head';
-    const h = document.createElement('h3'); h.textContent = group.title;
-    head.appendChild(h);
-    if (group.credits || group.credits===0){
-      const c = document.createElement('span'); c.className='credits';
-      c.textContent = group.credits ? group.credits+' cr' : 'no credit';
-      head.appendChild(c);
-    }
-    panel.appendChild(head);
+    const crs = panelCredits(p, cls);
+    panel.innerHTML = '<div class="panel-head"><h3>'+esc(p.title)+'</h3><span class="credits">'+crs+' cr</span></div>';
     const body = document.createElement('div'); body.className='panel-body';
-    group.rows.forEach((item, idx)=>{
-      const key = rowKey(keyPrefix, group.title, idx);
-      body.appendChild(buildRow(key, item, store));
+    const rowsP = panelRows(p, cls);
+    const ci = courseInfo(p.id) || {c:[],p:[]};
+    const have = new Set(); rowsP.forEach((_,i)=>{ const v=plan.core[ck(p,i)]; if(v&&v.val) have.add(String(v.val).toLowerCase()); });
+    const qd = ci.c.filter(n=>!have.has(n.toLowerCase())), qp = ci.p.filter(n=>!have.has(n.toLowerCase()));
+    const cnames = {};
+    rowsP.forEach((_,i)=>{ const v=plan.core[ck(p,i)]; if(!v||v.val) return; if(v.done && qd.length) cnames[i]=qd.shift(); else if(v.ip && !v.done && qp.length) cnames[i]=qp.shift(); });
+    rowsP.forEach((item,i)=>{
+      const key = ck(p,i);
+      body.appendChild(mkRow(item,
+        ()=>plan.core[key],
+        val=>{ plan.core[key]=val; delete plan.inferred[key]; },
+        { after:()=>{ updateTotals(); panel.querySelectorAll('.inf').forEach(x=>{ const r=x.parentNode.parentNode; if(!r.classList.contains('done') && !r.classList.contains('ip')) x.remove(); }); },
+          inferredKey:key, cname:cnames[i] }));
     });
     panel.appendChild(body);
+    if (p.source){ const f=document.createElement('div'); f.className='panel-foot'; f.innerHTML='<b>Source:</b> '+esc(p.source); panel.appendChild(f); }
+    const leftover = qd.concat(qp.map(n=>n+' (in progress)'));
+    if (leftover.length){ const lo=document.createElement('div'); lo.className='panel-foot'; lo.innerHTML='<b>More courses on the report:</b> '+leftover.map(esc).join('; '); panel.appendChild(lo); }
     return panel;
   }
 
+  function simplePanel(title, headClass, tag){
+    const panel = document.createElement('section'); panel.className='panel';
+    panel.innerHTML = '<div class="panel-head '+(headClass||'')+'"><h3>'+esc(title)+'</h3><span class="credits">'+esc(tag||'no credit')+'</span></div>';
+    const body = document.createElement('div'); body.className='panel-body'; panel.appendChild(body);
+    return {panel, body};
+  }
+
   function renderCore(){
-    const c1 = document.getElementById('col1'); c1.innerHTML='';
-    const c2 = document.getElementById('col2'); c2.innerHTML='';
-    CORE_COL1.forEach(g=> c1.appendChild(buildPanel(g,'core',state.core)));
-    CORE_COL2.forEach(g=> c2.appendChild(buildPanel(g,'core',state.core)));
+    const c1=$('col1'), c2=$('col2'); c1.innerHTML=''; c2.innerHTML='';
+    const cls = plan.classYear;
+    visiblePanels(cls).forEach(p=>{ (p.col===1?c1:c2).appendChild(buildPanel(p)); });
+
+    // Column 1: career pathway plan + advanced opportunities
+    const pp = document.createElement('section'); pp.className='panel';
+    pp.innerHTML = '<div class="panel-head brick"><h3>Career Pathway Plan</h3></div>';
+    const gb = document.createElement('div'); gb.className='goalbox';
+    const sel = document.createElement('select'); sel.setAttribute('aria-label','Post-secondary goal');
+    sel.innerHTML = '<option value="">Post-secondary goal…</option>'+R.postSecondaryGoals.map(g=>'<option>'+esc(g)+'</option>').join('');
+    sel.value = plan.goal||'';
+    sel.addEventListener('change',()=>{ plan.goal = sel.value; });
+    const inp = document.createElement('input'); inp.type='text'; inp.placeholder='Career interest (e.g., Health Science)'; inp.setAttribute('aria-label','Career interest');
+    inp.value = plan.interest||''; inp.addEventListener('input',()=>{ plan.interest = inp.value; });
+    gb.appendChild(sel); gb.appendChild(inp); pp.appendChild(gb);
+    const pf = document.createElement('div'); pf.className='panel-foot'; pf.innerHTML='<b>Source:</b> State rule: a parent-approved Career Pathway Plan is developed by the end of 8th grade and reviewed every year.';
+    pp.appendChild(pf);
+    c1.appendChild(pp);
+
+    const ad = simplePanel('Advanced Opportunities','brick','no credit');
+    const sl = document.createElement('div'); sl.className='sub-label'; sl.textContent='Check any the student has used or plans to use'; ad.body.appendChild(sl);
+    R.advanced.forEach(a=>{ ad.body.appendChild(mkRow({t:a}, ()=>plan.adv[a], v=>{plan.adv[a]=v;}, {task:true})); });
+    c1.appendChild(ad.panel);
+
+    // Column 2: additional requirements + dual credit
+    const ar = simplePanel('Additional Requirements');
+    R.additional.filter(a=>visible(a,cls)).forEach(a=>{
+      const key = 'add|'+a.t;
+      ar.body.appendChild(mkRow({t:a.t}, ()=>plan.extra[key], v=>{plan.extra[key]=v;}, {task:true}));
+    });
+    c2.appendChild(ar.panel);
+
+    const dc = document.createElement('section'); dc.className='panel';
+    dc.innerHTML = '<div class="panel-head brick"><h3>Dual / College Credit</h3><span class="credits">counselor</span></div>';
+    const dh = document.createElement('div'); dc.appendChild(dh); renderDual(dh); c2.appendChild(dc);
     updateTotals();
   }
 
   function renderPathway(){
-    const col3 = document.getElementById('col3'); col3.innerHTML='';
-    const key = state.pathwayKey;
+    const col3 = $('col3'); col3.innerHTML='';
+    const key = plan.pathwayKey;
     const wrap = document.createElement('section'); wrap.className='pathway-panel';
-
-    if (!key){
-      const head = document.createElement('div'); head.className='pathway-head';
-      head.innerHTML = '<p class="eyebrow2">ITCA Pathway</p><h2>No pathway selected</h2>';
-      wrap.appendChild(head);
+    const head = document.createElement('div'); head.className='pathway-head';
+    const pw = key ? PATHWAYS[key] : null;
+    head.innerHTML = '<p class="eyebrow2">ITCA Pathway</p><h2>'+(pw?esc(pw.label):'No pathway selected')+'</h2>';
+    wrap.appendChild(head);
+    if (!pw){
       const empty = document.createElement('div'); empty.className='empty-pathway';
       empty.textContent = 'Choose a CTE pathway above to load its year-by-year coursework and industry certifications here.';
       wrap.appendChild(empty);
-      appendCteSection(wrap);
-      appendNotes(wrap);
-      col3.appendChild(wrap);
-      return;
-    }
-
-    const pw = PATHWAYS[key];
-    const head = document.createElement('div'); head.className='pathway-head';
-    head.innerHTML = '<p class="eyebrow2">ITCA Pathway</p><h2>'+pw.label+'</h2>';
-    wrap.appendChild(head);
-
-    const body = document.createElement('div'); body.className='pathway-body';
-    pw.years.forEach(yr=>{
-      const yt = document.createElement('div'); yt.className='year-title';
-      yt.innerHTML = '<span>'+yr.title+'</span>' + (yr.credits ? '<span class="credits">'+yr.credits+'</span>' : '');
-      body.appendChild(yt);
-      yr.rows.forEach((item, idx)=>{
-        const key2 = rowKey('pw:'+key, yr.title, idx);
-        body.appendChild(buildRow(key2, item, state.pathway));
+    } else {
+      const body = document.createElement('div'); body.className='pathway-body';
+      pw.years.forEach(yr=>{
+        const yt = document.createElement('div'); yt.className='year-title';
+        yt.innerHTML = '<span>'+esc(yr.title)+'</span>'+(yr.credits?'<span class="credits">'+esc(yr.credits)+'</span>':'');
+        body.appendChild(yt);
+        yr.rows.forEach((item, idx)=>{
+          const k = 'pw:'+key+'::'+yr.title+'::'+idx;
+          body.appendChild(mkRow(item, ()=>plan.pw[k], v=>{ plan.pw[k]=v; linkPathway(k,item.t,v); }, { after:()=>renderCore() }));
+        });
       });
-    });
-    wrap.appendChild(body);
-
-    const certWrap = document.createElement('div'); certWrap.className='cert-section';
-    const certHead = document.createElement('div'); certHead.className='cert-head'; certHead.textContent='Certifications';
-    certWrap.appendChild(certHead);
-    const certBody = document.createElement('div'); certBody.className='panel-body';
-    for (let i=0;i<pw.certs.length;i++){
-      const key3 = rowKey('cert:'+key, pw.certs[i], i);
-      certBody.appendChild(buildRow(key3, { t: pw.certs[i] }, state.pathway));
+      wrap.appendChild(body);
+      const certWrap = document.createElement('div'); certWrap.className='cert-section';
+      certWrap.innerHTML = '<div class="cert-head">Certifications</div>';
+      const certBody = document.createElement('div'); certBody.className='panel-body';
+      pw.certs.forEach((c,i)=>{
+        const k = 'cert:'+key+'::'+c+'::'+i;
+        certBody.appendChild(mkRow({t:c}, ()=>plan.pw[k], v=>{ plan.pw[k]=v; }));
+      });
+      certWrap.appendChild(certBody); wrap.appendChild(certWrap);
     }
-    certWrap.appendChild(certBody);
-    wrap.appendChild(certWrap);
 
-    appendCteSection(wrap);
-    appendNotes(wrap);
+    // CTE Diploma & CTSO membership
+    const w2 = document.createElement('div'); w2.className='cert-section';
+    w2.innerHTML = '<div class="cert-head">CTE Diploma &amp; CTSO Membership</div>';
+    const b2 = document.createElement('div'); b2.className='panel-body';
+    const s1 = document.createElement('div'); s1.className='sub-label'; s1.textContent='CTE Diploma Requirements'; b2.appendChild(s1);
+    R.cteDiplomaReqs.forEach((req, idx)=>{ const k='cte::diploma::'+idx; b2.appendChild(mkRow({t:req}, ()=>plan.cte[k], v=>{plan.cte[k]=v;}, {two:true})); });
+    const s2 = document.createElement('div'); s2.className='sub-label'; s2.textContent='CTSO Membership'; b2.appendChild(s2);
+    R.ctsos.forEach((org, idx)=>{ const k='cte::ctso::'+idx; b2.appendChild(mkRow({t:org+' Member'}, ()=>plan.cte[k], v=>{plan.cte[k]=v;}, {two:true})); });
+    w2.appendChild(b2); wrap.appendChild(w2);
+
+    // Notes
+    const nw = document.createElement('div'); nw.className='notes-section';
+    nw.innerHTML = '<div class="notes-head">Notes / plans for future</div>';
+    const ta = document.createElement('textarea'); ta.className='notes-area'; ta.setAttribute('aria-label','Notes');
+    ta.placeholder = 'Post-secondary plans, licensure notes, credit recovery, advisor comments…';
+    ta.value = plan.notes||''; ta.addEventListener('input',()=>{ plan.notes = ta.value; });
+    nw.appendChild(ta); wrap.appendChild(nw);
     col3.appendChild(wrap);
   }
 
-  function appendCteSection(wrap){
-    const wrap2 = document.createElement('div'); wrap2.className='cert-section';
-    const head = document.createElement('div'); head.className='cert-head'; head.textContent='CTE Diploma & CTSO Membership';
-    wrap2.appendChild(head);
-    const body = document.createElement('div'); body.className='panel-body';
-    const sub1 = document.createElement('div'); sub1.className='sub-label'; sub1.textContent='CTE Diploma Requirements';
-    body.appendChild(sub1);
-    CTE_DIPLOMA_REQS.forEach((req, idx)=>{
-      body.appendChild(buildRow(rowKey('cte','diploma',idx), { t: req }, state.cte));
-    });
-    const sub2 = document.createElement('div'); sub2.className='sub-label'; sub2.textContent='CTSO Membership';
-    body.appendChild(sub2);
-    CTSOS.forEach((org, idx)=>{
-      body.appendChild(buildRow(rowKey('cte','ctso',idx), { t: org + " Member" }, state.cte));
-    });
-    wrap2.appendChild(body);
-    wrap.appendChild(wrap2);
+  function renderHeader(){
+    const cls = plan.classYear;
+    const si = schoolInfo(plan.school||school);
+    $('eyebrow').textContent = si.name; $('title').textContent = si.short+' Graduation Plan'; $('badge').textContent = si.short;
+    document.title = si.short+' Graduation Plan';
+    $('subtitle').textContent = 'Idaho graduation requirements · Class of '+cls+' · '+R.totalCredits+' credits · all CTE pathways';
+    const dlApplies = cls >= R.digitalLiteracyFirstClass;
+    const dlState = cls >= R.digitalLiteracyStateClass;
+    const fr = cls >= R.futureReadinessFirstClass;
+    const ep = elecPanel(); const ne = ep ? panelCredits(ep, cls) : 0;
+    $('footnote').innerHTML =
+      'Core credit structure follows Idaho graduation rule IDAPA 08.02.03.105 (English 8 &middot; Communications/Speech 1 &middot; Math 6 &middot; Science 6 &middot; Social Studies 5 &middot; Humanities/Fine Arts 2 &middot; Health 1'
+      + (dlApplies ? ' &middot; Digital Literacy 1' : '') + ' &middot; electives '+ne+') for a <b>'+R.totalCredits+'-credit total</b>. '
+      + (dlApplies ? (dlState ? 'Digital Literacy is required by the state for students graduating after January&nbsp;1, 2028. ' : 'Digital Literacy applies to students graduating after January&nbsp;1, 2028; ITCA includes it now as a local requirement. ') : 'Digital Literacy is not required for students graduating before 2028. ')
+      + (fr ? 'The Class of '+cls+' completes the <b>Future Readiness Project</b> in place of the Senior Project. ' : 'The Class of '+cls+' completes the <b>Future Readiness Project or Senior Project</b> (the Future Readiness Project replaces the Senior Project beginning with the Class of '+R.futureReadinessFirstClass+'). ')
+      + 'Selecting a pathway on the right fills in that pathway\'s year-by-year coursework and industry certifications automatically; switching pathways clears pathway-specific checks but never touches your core progress or elective notes. '
+      + 'Courses marked with a clock are currently in progress and are not counted in credits earned. '
+      + 'Planning aid only &mdash; confirm each student\'s status with an ITCA advisor. Requirements last reviewed '+esc(R.lastReviewed)+'. '
+      + '<a href="'+esc(R.links.stateRequirements)+'" target="_blank" rel="noopener">Idaho State Dept. of Education requirements</a>.';
   }
 
-  function appendNotes(wrap){
-    const notesWrap = document.createElement('div'); notesWrap.className='notes-section';
-    const nh = document.createElement('div'); nh.className='notes-head'; nh.textContent='Notes / plans for future';
-    notesWrap.appendChild(nh);
-    const ta = document.createElement('textarea'); ta.className='notes-area';
-    ta.placeholder = 'Post-secondary plans, licensure notes, advisor comments…';
-    ta.value = state.notes;
-    ta.addEventListener('input', ()=>{ state.notes = ta.value; });
-    notesWrap.appendChild(ta);
-    wrap.appendChild(notesWrap);
+  function renderAll(){
+    $('studentName').value = plan.name||'';
+    $('classSel').value = String(plan.classYear);
+    $('gradDate').value = plan.gradDate||'';
+    $('pathwaySelect').value = plan.pathwayKey||'';
+    renderHeader(); renderCore(); renderPathway();
   }
 
-  function updateTotals(){
-    let earned = 0;
-    Object.keys(state.core).forEach(k=>{
-      const v = state.core[k];
-      if (k.includes('::Additional Requirements::')) return; // creditless
-      if (v === true) earned += 1;
-      else if (v && typeof v === 'object' && v.done) earned += 1;
-    });
-    document.getElementById('coreTotal').textContent = earned;
-    const pct = Math.min(100, Math.round(earned/46*100));
-    document.getElementById('coreBar').style.width = pct+'%';
-  }
-
-  /* ---------------- Pathway selector ---------------- */
-  function buildSelect(){
-    const sel = document.getElementById('pathwaySelect');
-    const optNone = document.createElement('option'); optNone.value=''; optNone.textContent='Select a pathway…';
-    sel.appendChild(optNone);
-    Object.keys(PATHWAYS).forEach(k=>{
-      const o = document.createElement('option'); o.value=k; o.textContent=PATHWAYS[k].label;
-      sel.appendChild(o);
-    });
-    sel.addEventListener('change', ()=>{
-      state.pathwayKey = sel.value;
-      state.pathway = {}; // switching pathways clears pathway-specific checks
-      clearAllPathwayElectiveAssignments(); // and any electives it had filled in
-      renderPathway();
-      renderCore();
-    });
-  }
-
-  /* ---------------- Top-level wiring ---------------- */
-  /* ---------------- Fit-to-one-page printing ---------------- */
-  // Portrait US Letter minus the @page margin, in CSS px at 96dpi:
-  // (8.5in - 0.4in) * 96 = 777.6 ; (11in - 0.4in) * 96 = 1017.6
-  const PRINT_PAGE_W = 777;
-  const PRINT_PAGE_H = 1017;
-
-  function applyPrintScale(){
-    const wrap = document.querySelector('.wrap');
-    const outer = document.getElementById('printScaleOuter');
-    wrap.style.transform = 'none';
-    // Set these inline (not just in the @media print stylesheet) so the
-    // measurement below matches actual print-time layout regardless of
-    // which CSS media state is active while we measure.
-    wrap.style.maxWidth = 'none';
-    wrap.style.width = '1360px';
-    wrap.style.padding = '6px';
-    const fullW = wrap.scrollWidth;
-    const fullH = wrap.scrollHeight;
-    // 3% safety margin so rounding differences between browsers/PDF engines
-    // never clip the last line off the bottom of the page.
-    const scale = Math.min(PRINT_PAGE_W / fullW, PRINT_PAGE_H / fullH, 1) * 0.93;
-    wrap.style.transformOrigin = 'top left';
-    wrap.style.transform = 'scale(' + scale + ')';
-    outer.style.width = (fullW * scale) + 'px';
-    outer.style.height = (fullH * scale) + 'px';
-  }
-
-  function revertPrintScale(){
-    const wrap = document.querySelector('.wrap');
-    const outer = document.getElementById('printScaleOuter');
-    wrap.style.transform = '';
-    wrap.style.width = '';
-    wrap.style.maxWidth = '';
-    wrap.style.padding = '';
-    wrap.style.transformOrigin = '';
-    outer.style.width = '';
-    outer.style.height = '';
-  }
-
-  window.addEventListener('beforeprint', applyPrintScale);
-  window.addEventListener('afterprint', revertPrintScale);
-
-  document.getElementById('printBtn').addEventListener('click', ()=>{
-    applyPrintScale();
-    window.print();
-    // Safety net for browsers that don't fire afterprint reliably.
-    setTimeout(revertPrintScale, 1000);
+  /* ---------------- identity controls ---------------- */
+  R.classes.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent='Class of '+c; $('classSel').appendChild(o); });
+  $('classSel').addEventListener('change',()=>{
+    const old = plan.classYear;
+    plan.classYear = Number($('classSel').value);
+    if (!plan.gradDate || plan.gradDate === 'May '+old) plan.gradDate = 'May '+plan.classYear;
+    renderAll();
   });
-  document.getElementById('resetBtn').addEventListener('click', async ()=>{
-    if(!(await showConfirm('Clear every checkbox, elective and note on this plan?', {okLabel:'Clear it'}))) return;
-    state.core = {}; state.pathway = {}; state.cte = {}; state.electiveAssignments = {}; state.healthLinks = {}; state.commLinks = {}; state.notes='';
-    document.getElementById('studentName').value='';
-    document.getElementById('gradDate').value='';
-    cloudId = null;
-    renderCore();
-    renderPathway();
-  });
-
-  /* ---------------- Save / Load a student's progress to a file ----------------
-     There's no server behind this tool, so a student's record IS a file: Save
-     Progress downloads a small .json snapshot of everything filled in so far,
-     and Load Progress reopens one so you can keep going next semester. Keep
-     one file per student (e.g. in a shared drive folder) and treat "Save"
-     like "Save As" -- overwrite the same file each time you update a student. */
-  function safeFileStem(name){
-    const trimmed = (name || '').trim();
-    if (!trimmed) return 'student';
-    return trimmed.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'student';
-  }
-
-  /* FERPA: student names are always reduced to first initial + last name (e.g. "J. Smith"). */
-  function toInitialName(v){
-    const t = String(v || '').trim().replace(/\s+/g, ' ');
-    if (!t) return '';
-    if (t.indexOf(',') !== -1){ const p = t.split(','); return toInitialName(p.slice(1).join(' ') + ' ' + p[0]); }
-    const parts = t.split(' ');
-    if (parts.length === 1) return parts[0];
-    const first = parts[0].replace(/\./g, '');
-    return first.charAt(0).toUpperCase() + '. ' + parts.slice(1).join(' ');
-  }
+  $('studentName').addEventListener('blur',()=>{ plan.name = initialName($('studentName').value); $('studentName').value = plan.name; refreshPicker(); });
+  $('gradDate').addEventListener('input',()=>{ plan.gradDate = $('gradDate').value; });
   (function(){
-    const el = document.getElementById('studentName');
-    el.addEventListener('blur', function(){ el.value = toInitialName(el.value); });
+    const sel = $('pathwaySelect');
+    const none = document.createElement('option'); none.value=''; none.textContent='Select a pathway…'; sel.appendChild(none);
+    Object.keys(PATHWAYS).forEach(k=>{ const o=document.createElement('option'); o.value=k; o.textContent=PATHWAYS[k].label; sel.appendChild(o); });
+    sel.addEventListener('change',()=>{
+      clearPathwayLinks();          // switching pathways clears pathway-specific checks and the electives they filled
+      plan.pathwayKey = sel.value; plan.pw = {};
+      renderCore(); renderPathway();
+    });
   })();
 
-  document.getElementById('saveBtn').addEventListener('click', ()=>{
-    const studentName = toInitialName(document.getElementById('studentName').value);
-    const gradDate = document.getElementById('gradDate').value;
-    const payload = {
-      itcaGradPlanSave: 1,
-      savedAt: new Date().toISOString(),
-      studentName, gradDate,
-      state: {
-        core: state.core, pathway: state.pathway, cte: state.cte,
-        notes: state.notes, pathwayKey: state.pathwayKey,
-        electiveAssignments: state.electiveAssignments, healthLinks: state.healthLinks, commLinks: state.commLinks,
-      },
+  /* ---------------- save / load / reset / print ---------------- */
+  $('saveBtn').addEventListener('click',()=>{
+    plan.name = initialName($('studentName').value);
+    const payload = { itcaGradPlanSave:1, savedAt:new Date().toISOString(), studentName:plan.name, gradDate:plan.gradDate, state:planState() };
+    downloadText(stem(plan.name)+'_ITCA_GradPlan.json', JSON.stringify(payload,null,2), 'application/json');
+  });
+  $('loadBtn').addEventListener('click',()=>$('loadFileInput').click());
+  $('loadFileInput').addEventListener('change',e=>{
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      let p; try{ p = JSON.parse(rd.result); }catch(_){ toast("That file isn't a valid ITCA Graduation Plan save file.", true); return; }
+      if(!p || typeof p!=='object' || !p.itcaGradPlanSave || !p.state){ toast("That file isn't a valid ITCA Graduation Plan save file.", true); return; }
+      openPlanFrom(p.state, p.studentName, p.gradDate, p.state.pathwayKey);
+      toast('Plan loaded.');
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = safeFileStem(studentName) + '_ITCA_GradPlan.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    rd.readAsText(f);
+  });
+  $('resetBtn').addEventListener('click', async ()=>{
+    if(!(await confirmBox('Clear every checkbox, elective and note on this plan?','Clear it'))) return;
+    const keep = plan.classYear; plan = newPlan(); plan.classYear = keep; plan.gradDate='May '+keep; current = -1; cloudId = null;
+    renderAll();
   });
 
-  document.getElementById('loadBtn').addEventListener('click', ()=>{
-    document.getElementById('loadFileInput').click();
+  const PW = 777, PH = 1017; // Letter minus margins at 96dpi
+  function applyPrintScale(){
+    const wrap = document.querySelector('.wrap'), outer = $('printScaleOuter');
+    wrap.style.transform='none'; wrap.style.maxWidth='none'; wrap.style.width='1360px'; wrap.style.padding='6px';
+    const w = wrap.scrollWidth, h = wrap.scrollHeight;
+    const s = Math.min(PW/w, PH/h, 1)*0.93;
+    wrap.style.transformOrigin='top left'; wrap.style.transform='scale('+s+')';
+    outer.style.width=(w*s)+'px'; outer.style.height=(h*s)+'px';
+  }
+  function revertPrintScale(){
+    const wrap = document.querySelector('.wrap'), outer = $('printScaleOuter');
+    ['transform','width','maxWidth','padding','transformOrigin'].forEach(k=>wrap.style[k]='');
+    outer.style.width=''; outer.style.height='';
+  }
+  window.addEventListener('beforeprint',applyPrintScale);
+  window.addEventListener('afterprint',revertPrintScale);
+  $('printBtn').addEventListener('click',()=>{ applyPrintScale(); window.print(); setTimeout(revertPrintScale,1000); });
+
+  /* ---------------- school selector (hidden while there is only one school) ---------------- */
+  if (SCHOOLS.length>1){
+    $('rosterLbl').textContent = 'School'; $('schoolSel').hidden = false;
+    SCHOOLS.forEach(x=>{ const o=document.createElement('option'); o.value=x.key; o.textContent=x.name+' ('+x.short+')'; $('schoolSel').appendChild(o); });
+    $('schoolSel').value = school;
+    $('schoolSel').addEventListener('change',()=>{
+      school = $('schoolSel').value;
+      const mine = roster.map((p,i)=>({p,i})).filter(o=>o.p.school===school);
+      if (mine.length){ current = mine[0].i; plan = roster[current]; } else { current = -1; plan = newPlan(); }
+      refreshPicker(); renderAll(); rosterMsg();
+    });
+  }
+
+  /* ---------------- roster import (CSV) ---------------- */
+  const ALIASES = {
+    school:['school','school name'], name:['student','student name','name'], first:['first name','firstname','first'], last:['last name','lastname','last','surname'],
+    grade:['grade','grade level'], cls:['class','graduating class','graduation year','grad year','class of','cohort'],
+    cte:['cte pathway','cte','pathway','career cluster'],
+    ela:['english','english language arts','language arts','ela'], speech:['speech','communication arts','communications'],
+    math:['math','mathematics'], science:['science'], social:['social studies'],
+    arts:['fine arts','humanities','world language','fine arts/world language','fine arts / world language','fine arts/world language/humanities'],
+    health:['health','health/wellness'], digital:['digital literacy','digital literacy earned'], dlip:['digital literacy in progress'], dlcourses:['digital literacy courses','digital literacy course(s)'],
+    electives:['electives','elective'],
+    civics:['civics','civics test'], project:['senior project','future readiness project','future readiness','project','senior/future readiness project'],
+    cpp:['career pathway plan','pathway plan'], stype:['stride plan type','plan type'],
+    cdetail:['course detail'], ipela:['english in progress'], ipspeech:['speech in progress'], ipmath:['math in progress'], ipscience:['science in progress'], ipsocial:['social studies in progress'],
+    iparts:['fine arts/world language in progress','fine arts in progress'], iphealth:['health in progress'], ipelectives:['electives in progress']
+  };
+  const TEMPLATE_HEADERS = ['School','Student','Grade','Class','CTE Pathway','English','Speech','Math','Science','Social Studies','Fine Arts/World Language','Health','Digital Literacy','Digital Literacy In Progress','Digital Literacy Courses','Electives','Civics Test','Senior/Future Readiness Project','Career Pathway Plan','Stride Plan Type','English In Progress','Speech In Progress','Math In Progress','Science In Progress','Social Studies In Progress','Fine Arts/World Language In Progress','Health In Progress','Electives In Progress','Course Detail'];
+
+  function parseCSV(text){
+    const rows=[]; let row=[], cell='', q=false;
+    text = text.replace(/^﻿/,'');
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else q=false; } else cell+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(cell); cell=''; }
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cell); cell=''; if(row.some(x=>x.trim()!=='')) rows.push(row); row=[]; }
+      else cell+=c;
+    }
+    row.push(cell); if(row.some(x=>x.trim()!=='')) rows.push(row);
+    return rows;
+  }
+  const yes = v => /^(y|yes|true|1|pass|passed|complete|completed|done|x)$/i.test(String(v||'').trim());
+  function schoolKey(v){
+    const t = norm(v); if(!t) return null;
+    const hit = SCHOOLS.find(x=>norm(x.key)===t || norm(x.name)===t || norm(x.short)===t);
+    return hit ? hit.key : null;
+  }
+  function pathwayKeyFrom(v){
+    const t = norm(v); if(!t) return '';
+    const keys = Object.keys(PATHWAYS);
+    return keys.find(k=>norm(k)===t || norm(PATHWAYS[k].label)===t)
+        || keys.find(k=>norm(PATHWAYS[k].label).indexOf(t)!==-1 || t.indexOf(norm(PATHWAYS[k].label))!==-1) || '';
+  }
+
+  function importCSV(text){
+    const rows = parseCSV(text);
+    if (rows.length<2){ toast('That file has no student rows.', true); return; }
+    const head = rows[0].map(norm);
+    const col = {};
+    Object.keys(ALIASES).forEach(k=>{ const i = head.findIndex(h=>ALIASES[k].indexOf(h)!==-1); if(i!==-1) col[k]=i; });
+    if (col.name===undefined && !(col.first!==undefined && col.last!==undefined)){
+      toast('Could not find a Student column. Download the CSV template to see the expected headings.', true); return;
+    }
+    const ignored = head.filter(h=>/\b(id|ssid|student id|student number|dob|birth|gender|iep|504|lunch)\b/.test(h));
+    const list = [];
+    rows.slice(1).forEach(r=>{
+      const nm = col.name!==undefined ? r[col.name] : (r[col.first]+' '+r[col.last]);
+      const name = initialName(nm); if(!name) return;
+      const p = newPlan(); p.name = name;
+      p.school = (col.school!==undefined && schoolKey(r[col.school])) || school;
+      const yr = col.cls!==undefined ? parseInt(String(r[col.cls]).replace(/\D/g,'').slice(-4),10) : NaN;
+      p.classYear = R.classes.indexOf(yr)!==-1 ? yr : (R.defaultClass||R.classes[0]);
+      p.gradDate = 'May '+p.classYear;
+      p.grade = col.grade!==undefined ? parseInt(r[col.grade],10)||'' : '';
+      if (col.cte!==undefined) p.pathwayKey = pathwayKeyFrom(r[col.cte]);
+      p.dl = {
+        earned: col.digital!==undefined ? (parseFloat(r[col.digital])||0) : 0,
+        inProgress: col.dlip!==undefined ? (parseFloat(r[col.dlip])||0) : 0,
+        courses: col.dlcourses!==undefined ? String(r[col.dlcourses]||'').trim() : '',
+        stype: col.stype!==undefined ? String(r[col.stype]||'').trim() : ''
+      };
+      const fill = (panelId, val)=>{
+        const panel = panelById(panelId); if(!panel || !visible(panel,p.classYear)) return;
+        const n = Math.max(0, Math.floor((parseFloat(val)||0)+0.04));
+        const total = panelRows(panel,p.classYear).length;
+        for(let i=0;i<Math.min(n,total);i++){ const k=ck(panel,i); p.core[k]={done:true}; p.inferred[k]=true; }
+      };
+      ['ela','speech','math','science','social','arts','health','digital','electives'].forEach(k=>{ if(col[k]!==undefined) fill(k, r[col[k]]); });
+      const fillIP = (panelId, val)=>{
+        const panel = panelById(panelId); if(!panel || !visible(panel,p.classYear)) return;
+        const n = Math.max(0, Math.floor((parseFloat(val)||0)+0.04));
+        const total = panelRows(panel,p.classYear).length;
+        let c = 0;
+        for(let i=0;i<total && c<n;i++){ const k=ck(panel,i); if(!p.core[k]){ p.core[k]={ip:true}; p.inferred[k]=true; c++; } }
+      };
+      const IPCOL = {ela:'ipela',speech:'ipspeech',math:'ipmath',science:'ipscience',social:'ipsocial',arts:'iparts',health:'iphealth',digital:'dlip',electives:'ipelectives'};
+      Object.keys(IPCOL).forEach(k=>{ const ci = col[IPCOL[k]]; if(ci!==undefined) fillIP(k, r[ci]); });
+      const setExtra = (cell, matcher)=>{
+        if(cell===undefined) return;
+        R.additional.filter(a=>visible(a,p.classYear) && matcher(a.t)).forEach(a=>{ p.extra['add|'+a.t] = {done: yes(cell)}; });
+      };
+      setExtra(col.civics!==undefined?r[col.civics]:undefined, t=>/civics test/i.test(t));
+      setExtra(col.project!==undefined?r[col.project]:undefined, t=>/project/i.test(t));
+      setExtra(col.cpp!==undefined?r[col.cpp]:undefined, t=>/career pathway plan/i.test(t));
+      if (col.cdetail!==undefined && r[col.cdetail]){ try{ const cd = JSON.parse(r[col.cdetail]); Object.keys(cd).forEach(k=>{ p.courses[k]={c:cd[k].c||[],p:cd[k].p||[]}; }); }catch(_){} }
+      list.push(p);
+    });
+    if(!list.length){ toast('No students were found in that file.', true); return; }
+    const touched = new Set(list.map(p=>p.school));
+    roster = roster.filter(p=>!touched.has(p.school)).concat(list);
+    roster.sort((a,b)=> a.school.localeCompare(b.school) || a.classYear-b.classYear || a.name.localeCompare(b.name));
+    if (!touched.has(school)){ school = list[0].school; }
+    if (SCHOOLS.length>1) $('schoolSel').value = school;
+    current = roster.findIndex(p=>p.school===school); plan = roster[current]; cloudId = null;
+    refreshPicker(); renderAll(); rosterMsg(ignored);
+    toast('Imported '+list.length+' students into '+Array.from(touched).join(' and ')+'.');
+  }
+
+  function rosterMsg(ignored){
+    const counts = SCHOOLS.map(x=>x.short+' '+roster.filter(p=>p.school===x.key).length).join(' · ');
+    $('rosterSub').textContent = roster.length
+      ? 'Roster loaded (this session only): '+counts+'. Import next week\'s file to refresh.'+(ignored&&ignored.length?' Ignored columns: '+ignored.join(', ')+'.':'')
+      : "Import a roster (CSV) to pre-fill every student's plan. The file stays in this browser and is never uploaded.";
+  }
+
+  function refreshPicker(){
+    const mine = roster.filter(p=>p.school===school);
+    $('pickerBar').hidden = !mine.length;
+    if(!mine.length) return;
+    const clsSel = $('pickClass'); const prev = clsSel.value;
+    const classes = Array.from(new Set(mine.map(p=>p.classYear))).sort();
+    clsSel.innerHTML = '<option value="">All classes</option>'+classes.map(c=>'<option value="'+c+'">Class of '+c+'</option>').join('');
+    clsSel.value = classes.map(String).indexOf(prev)!==-1 ? prev : '';
+    fillStudentList();
+  }
+  function fillStudentList(){
+    const q = norm($('pickSearch').value), c = $('pickClass').value, sel = $('pickStudent');
+    const items = roster.map((p,i)=>({p,i})).filter(o=>o.p.school===school && (!c||String(o.p.classYear)===c) && (!q||norm(o.p.name).indexOf(q)!==-1));
+    sel.innerHTML = items.length ? items.map(o=>'<option value="'+o.i+'">'+esc(o.p.name)+' — Class of '+o.p.classYear+'</option>').join('') : '<option value="">No matching students</option>';
+    if (items.some(o=>o.i===current)) sel.value = String(current);
+  }
+  $('pickSearch').addEventListener('input',fillStudentList);
+  $('pickClass').addEventListener('change',fillStudentList);
+  $('pickStudent').addEventListener('change',()=>{
+    const i = parseInt($('pickStudent').value,10); if(isNaN(i)) return;
+    current = i; plan = roster[i]; cloudId = null; renderAll();
+  });
+  $('importBtn').addEventListener('click',()=>$('csvInput').click());
+  $('csvInput').addEventListener('change',e=>{
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader(); rd.onload = ()=>importCSV(String(rd.result)); rd.readAsText(f);
+  });
+  $('templateBtn').addEventListener('click',()=>{
+    const sample = {'School':school,'Student':'J. Sample','Grade':10,'Class':2029,'CTE Pathway':'Medical Assisting','English':8,'Speech':1,'Math':6,'Science':6,'Social Studies':5,'Fine Arts/World Language':2,'Health':1,'Digital Literacy':0,'Digital Literacy In Progress':1,'Digital Literacy Courses':'Digital Literacy (in progress)','Electives':13,'Civics Test':'Yes','Senior/Future Readiness Project':'No','Career Pathway Plan':'Yes','Stride Plan Type':'Future Readiness','English In Progress':2,'Speech In Progress':0,'Math In Progress':1,'Science In Progress':1,'Social Studies In Progress':1,'Fine Arts/World Language In Progress':0,'Health In Progress':0,'Electives In Progress':3,'Course Detail':''};
+    const csv = TEMPLATE_HEADERS.join(',')+'\r\n'+TEMPLATE_HEADERS.map(h=>{ const v=String(sample[h]==null?'':sample[h]); return /[",]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(',')+'\r\n';
+    downloadText(schoolInfo(school).short+'_roster_template.csv', csv, 'text/csv');
   });
 
-  document.getElementById('loadFileInput').addEventListener('change', (e)=>{
-    const file = e.target.files && e.target.files[0];
-    e.target.value = ''; // allow reloading the same filename later
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      let payload;
-      try { payload = JSON.parse(reader.result); }
-      catch { showToast('That file isn\'t a valid ITCA Graduation Plan save file.', {error:true}); return; }
-      if (!payload || typeof payload !== 'object' || !payload.itcaGradPlanSave || !payload.state){
-        showToast('That file isn\'t a valid ITCA Graduation Plan save file.', {error:true});
-        return;
-      }
-      const s = payload.state;
-      state.core = s.core || {};
-      state.pathway = s.pathway || {};
-      state.cte = s.cte || {};
-      state.notes = s.notes || '';
-      state.pathwayKey = s.pathwayKey || '';
-      state.electiveAssignments = s.electiveAssignments || {};
-      state.healthLinks = s.healthLinks || {};
-      state.commLinks = s.commLinks || {};
-      document.getElementById('studentName').value = toInitialName(payload.studentName);
-      document.getElementById('gradDate').value = payload.gradDate || '';
-      document.getElementById('pathwaySelect').value = state.pathwayKey || '';
-      cloudId = null; // a file load isn't tied to a shared-database record until explicitly saved there
-      renderPathway();
-      renderCore();
-    };
-    reader.readAsText(file);
-  });
+  /* ---------------- Digital Literacy tracker ----------------
+     Lists every student whose class falls under the Digital Literacy requirement
+     (R.digitalLiteracyFirstClass and later) and flags which are under the state rule. */
+  function dlStatus(p){
+    const row = p.core['digital|0'];
+    const e = p.dl ? p.dl.earned : 0, ip = p.dl ? p.dl.inProgress : 0;
+    if ((row && row.done) || e >= 1) return 'Met';
+    if (ip > 0 || e > 0 || (row && row.ip)) return 'In progress';
+    return 'Not started';
+  }
+  function dlNote(p){
+    const t = p.dl && p.dl.stype;
+    if (t && /senior/i.test(t)) return 'Stride plan is the older Senior Project plan, so Digital Literacy is not tracked in Stride. Update the plan.';
+    if (t && /none/i.test(t)) return 'No Stride graduation plan assigned.';
+    return '';
+  }
+  const dlBasis = p => p.classYear >= R.digitalLiteracyStateClass ? 'State' : 'ITCA local';
+  function openTracker(){
+    const first = R.digitalLiteracyFirstClass;
+    const overlay = document.createElement('div'); overlay.className='overlay'; overlay.style.paddingTop='36px';
+    overlay.innerHTML =
+      '<div class="modal wide" role="dialog" aria-label="Digital Literacy tracker">'
+      +'<div class="mhead"><h2>Digital Literacy tracker &middot; Class of '+first+' and later</h2><button class="sbtn secondary" id="dlClose" type="button">Close</button></div>'
+      +'<div class="mtools">'
+      +'<select id="dlSchool" aria-label="School"></select>'
+      +'<select id="dlClass" aria-label="Class"></select>'
+      +'<select id="dlStatus" aria-label="Status"><option value="">All statuses</option><option>Met</option><option>In progress</option><option>Not started</option></select>'
+      +'<input type="search" id="dlSearch" placeholder="Search name…" aria-label="Search name">'
+      +'<span style="flex:1"></span><button class="sbtn" id="dlCsv" type="button">Download list (CSV)</button></div>'
+      +'<div class="mscroll" id="dlBody"></div></div>';
+    document.body.appendChild(overlay);
+    const sch = overlay.querySelector('#dlSchool');
+    sch.innerHTML = '<option value="">All schools</option>'+SCHOOLS.map(x=>'<option value="'+x.key+'">'+esc(x.short)+'</option>').join('');
+    sch.value = school; if (SCHOOLS.length<2) sch.hidden = true;
+    const cl = overlay.querySelector('#dlClass');
+    cl.innerHTML = '<option value="">All classes</option>'+R.classes.filter(c=>c>=first).map(c=>'<option value="'+c+'">Class of '+c+'</option>').join('');
+    const close = ()=>{ overlay.remove(); document.removeEventListener('keydown',onKey); };
+    const onKey = e=>{ if(e.key==='Escape') close(); };
+    document.addEventListener('keydown',onKey);
+    overlay.querySelector('#dlClose').onclick = close;
+    overlay.addEventListener('click',e=>{ if(e.target===overlay) close(); });
+
+    let shown = [];
+    function render(){
+      const sk = sch.value, ck2 = cl.value, st = overlay.querySelector('#dlStatus').value, q = norm(overlay.querySelector('#dlSearch').value);
+      const scope = roster.filter(p=>p.classYear>=first && (!sk||p.school===sk));
+      const body = overlay.querySelector('#dlBody');
+      if(!roster.length){ body.innerHTML = '<p class="dl-note">Import a roster first (use <b>Import roster CSV</b>). The tracker lists every student whose class falls under the Digital Literacy requirement.</p>'; shown=[]; return; }
+      const classes = Array.from(new Set(scope.map(p=>p.classYear))).sort();
+      let sum = '<table class="dl sum"><thead><tr><th>Class</th><th>Requirement</th><th>Students</th><th>Met</th><th>In progress</th><th>Not started</th><th>Older plan in Stride</th></tr></thead><tbody>';
+      const tot = {n:0,m:0,i:0,x:0,o:0};
+      classes.forEach(c=>{
+        const g = scope.filter(p=>p.classYear===c);
+        const m = g.filter(p=>dlStatus(p)==='Met').length, i = g.filter(p=>dlStatus(p)==='In progress').length, x = g.filter(p=>dlStatus(p)==='Not started').length;
+        const o = g.filter(p=>dlNote(p).indexOf('Senior Project')!==-1).length;
+        tot.n+=g.length; tot.m+=m; tot.i+=i; tot.x+=x; tot.o+=o;
+        sum += '<tr><td>Class of '+c+'</td><td>'+(c>=R.digitalLiteracyStateClass?'State':'ITCA local')+'</td><td>'+g.length+'</td><td>'+m+'</td><td>'+i+'</td><td>'+x+'</td><td>'+o+'</td></tr>';
+      });
+      sum += '<tr><td><b>Total</b></td><td></td><td><b>'+tot.n+'</b></td><td><b>'+tot.m+'</b></td><td><b>'+tot.i+'</b></td><td><b>'+tot.x+'</b></td><td><b>'+tot.o+'</b></td></tr></tbody></table>';
+      shown = scope.filter(p=>(!ck2||String(p.classYear)===ck2) && (!st||dlStatus(p)===st) && (!q||norm(p.name).indexOf(q)!==-1));
+      const rowsHtml = shown.map(p=>{
+        const s = dlStatus(p); const cls = s==='Met'?'met':(s==='In progress'?'ip':'no');
+        const note = dlNote(p);
+        return '<tr class="go" data-i="'+roster.indexOf(p)+'"><td>'+esc(p.name)+'</td><td>'+esc(p.school)+'</td><td>'+esc(p.grade||'')+'</td><td>'+p.classYear+'</td><td>'+dlBasis(p)+'</td>'
+          +'<td>'+(p.dl?p.dl.earned:0)+'</td><td>'+(p.dl?p.dl.inProgress:0)+'</td><td><span class="pill '+cls+'">'+s+'</span></td>'
+          +'<td>'+esc(p.dl&&p.dl.courses||'')+(note?'<div class="warn">'+esc(note)+'</div>':'')+'</td></tr>';
+      }).join('');
+      body.innerHTML =
+        '<p class="dl-note">Idaho\'s Digital Literacy credit applies to students graduating after January 1, 2028 (state requirement). ITCA also requires it for the Class of '+first+' as a local requirement, so every student in the Class of '+first+' and later is listed. '
+        +'<b>Met</b> = 1 or more credits earned. Click a student to open their plan.</p>'+sum
+        +'<p class="dl-note"><b>'+shown.length+'</b> student'+(shown.length===1?'':'s')+' shown</p>'
+        +'<table class="dl"><thead><tr><th>Student</th><th>School</th><th>Grade</th><th>Class</th><th>Requirement</th><th>Credits earned</th><th>In progress</th><th>Status</th><th>Course(s) / note</th></tr></thead><tbody>'
+        +(rowsHtml||'<tr><td colspan="9">No students match.</td></tr>')+'</tbody></table>';
+      body.querySelectorAll('tr.go').forEach(tr=>tr.addEventListener('click',()=>{
+        const idx = parseInt(tr.getAttribute('data-i'),10); const p = roster[idx]; if(!p) return;
+        school = p.school; if (SCHOOLS.length>1) $('schoolSel').value = school; current = idx; plan = p; cloudId = null;
+        refreshPicker(); renderAll(); close();
+      }));
+    }
+    ['dlSchool','dlClass','dlStatus'].forEach(id=>overlay.querySelector('#'+id).addEventListener('change',render));
+    overlay.querySelector('#dlSearch').addEventListener('input',render);
+    overlay.querySelector('#dlCsv').addEventListener('click',()=>{
+      const q2 = v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+      const lines = [['School','Student','Grade','Class','Requirement','Digital Literacy Credits Earned','Digital Literacy Credits In Progress','Status','Courses','Note'].join(',')];
+      shown.forEach(p=>lines.push([p.school,p.name,p.grade||'',p.classYear,dlBasis(p),p.dl?p.dl.earned:0,p.dl?p.dl.inProgress:0,dlStatus(p),p.dl&&p.dl.courses||'',dlNote(p)].map(q2).join(',')));
+      downloadText('Digital_Literacy_Tracker.csv', lines.join('\r\n')+'\r\n', 'text/csv');
+    });
+    render();
+  }
+  $('dlBtn').addEventListener('click',openTracker);
 
   /* ---------------- Shared online database (Supabase) ----------------
-     A second, independent way to save/reopen a student's plan: instead of a
-     file on one computer, "Save to Database" / "Load from Database" read and
-     write a shared table that every advisor's browser can reach. Gated by one
-     shared staff passcode (checked server-side, not just in this page) rather
-     than individual logins. */
+     Save / reopen a student's plan from any computer. Gated by one shared staff passcode
+     that is checked on the server, not just in this page. */
   const SUPABASE_URL = 'https://eiyzgnibxwasnhnwfdbm.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpeXpnbmlieHdhc25obndmZGJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyODI3MTUsImV4cCI6MjEwMzg1ODcxNX0.dw7hHeO9iqlojBg5_fMVY7S7dYqa-Yrnn5K6m2yUtRQ';
-  const sbClient = (window.supabase && window.supabase.createClient)
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-    : null;
+  const sbClient = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
   const PASSCODE_STORAGE_KEY = 'itcaStaffPasscode';
   let cloudId = null; // id of the shared-database row currently loaded/saved, if any
 
-  function getStoredPasscode(){
-    try { return localStorage.getItem(PASSCODE_STORAGE_KEY) || ''; } catch { return ''; }
-  }
-  function storePasscode(pc){
-    try { localStorage.setItem(PASSCODE_STORAGE_KEY, pc); } catch {}
-  }
-  function forgetPasscode(){
-    try { localStorage.removeItem(PASSCODE_STORAGE_KEY); } catch {}
-    updateCloudStatus();
-  }
+  function getStoredPasscode(){ try { return localStorage.getItem(PASSCODE_STORAGE_KEY) || ''; } catch(_) { return ''; } }
+  function storePasscode(pc){ try { localStorage.setItem(PASSCODE_STORAGE_KEY, pc); } catch(_) {} }
+  function forgetPasscode(){ try { localStorage.removeItem(PASSCODE_STORAGE_KEY); } catch(_) {} updateCloudStatus(); }
   function updateCloudStatus(){
-    const el = document.getElementById('cloudStatus');
-    if (!el) return;
+    const el = $('cloudStatus'); if (!el) return;
     const has = !!getStoredPasscode();
     el.textContent = has ? 'Unlocked' : 'Locked';
-    el.classList.toggle('unlocked', has);
-    el.classList.toggle('locked', !has);
+    el.classList.toggle('unlocked', has); el.classList.toggle('locked', !has);
   }
-
   function promptForPasscode(){
     return new Promise(function(resolve){
-      const overlay = document.createElement('div');
-      overlay.className = 'modal-overlay';
+      const overlay = document.createElement('div'); overlay.className = 'modal-overlay';
       overlay.innerHTML =
-        '<div class="modal-card" style="max-width:380px;">' +
-          '<div class="modal-head"><h2>Shared database passcode</h2>' +
-            '<button class="modal-close" type="button" aria-label="Close">&times;</button></div>' +
-          '<div class="modal-search">' +
-            '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;">Enter the passcode all ITCA staff use to save and reopen student plans online.</div>' +
-            '<input type="text" placeholder="Staff passcode" id="passcodeInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
-          '</div>' +
-          '<div style="padding:0 20px 18px;">' +
-            '<button class="cloud-btn" id="passcodeSubmit" type="button" style="width:100%;">Unlock</button>' +
-          '</div>' +
-        '</div>';
+        '<div class="modal-card" style="max-width:380px;">'
+        +'<div class="modal-head"><h2>Shared database passcode</h2><button class="modal-close" type="button" aria-label="Close">&times;</button></div>'
+        +'<div class="modal-search"><div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;">Enter the passcode all ITCA staff use to save and reopen student plans online.</div>'
+        +'<input type="text" placeholder="Staff passcode" id="passcodeInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'
+        +'<div style="padding:0 20px 18px;"><button class="cloud-btn" id="passcodeSubmit" type="button" style="width:100%;">Unlock</button></div></div>';
       document.body.appendChild(overlay);
       const input = overlay.querySelector('#passcodeInput');
       const finish = function(val){ overlay.remove(); resolve(val); };
       overlay.querySelector('.modal-close').addEventListener('click', function(){ finish(null); });
       overlay.addEventListener('click', function(e){ if (e.target === overlay) finish(null); });
-      overlay.querySelector('#passcodeSubmit').addEventListener('click', function(){
-        const v = input.value;
-        if (!v) return;
-        finish(v);
-      });
-      input.addEventListener('keydown', function(e){
-        if (e.key === 'Enter') overlay.querySelector('#passcodeSubmit').click();
-        else if (e.key === 'Escape') finish(null);
-      });
+      overlay.querySelector('#passcodeSubmit').addEventListener('click', function(){ const v = input.value; if (!v) return; finish(v); });
+      input.addEventListener('keydown', function(e){ if (e.key === 'Enter') overlay.querySelector('#passcodeSubmit').click(); else if (e.key === 'Escape') finish(null); });
       input.focus();
     });
   }
-
   async function ensurePasscode(){
-    let pc = getStoredPasscode();
-    if (pc) return pc;
-    pc = await promptForPasscode();
-    if (!pc) return null;
-    storePasscode(pc);
-    updateCloudStatus();
-    return pc;
+    let pc = getStoredPasscode(); if (pc) return pc;
+    pc = await promptForPasscode(); if (!pc) return null;
+    storePasscode(pc); updateCloudStatus(); return pc;
   }
-
   async function cloudCall(fnName, args, allowRetry){
     if (allowRetry === undefined) allowRetry = true;
-    if (!sbClient){
-      return { error: { message: 'The shared database library did not load. Check your internet connection and reload the page.' } };
-    }
+    if (!sbClient) return { error: { message: 'The shared database library did not load. Check your internet connection and reload the page.' } };
     const passcode = await ensurePasscode();
     if (!passcode) return { error: { message: 'CANCELLED' } };
     const { data, error } = await sbClient.rpc(fnName, Object.assign({ p_passcode: passcode }, args));
     if (error && /passcode/i.test(error.message || '') && allowRetry){
-      forgetPasscode();
-      showToast('That passcode was not accepted. Please try again.', {error:true});
+      forgetPasscode(); toast('That passcode was not accepted. Please try again.', true);
       return cloudCall(fnName, args, false);
     }
     return { data, error };
   }
-
   async function cloudSave(){
-    const studentName = toInitialName(document.getElementById('studentName').value);
-    document.getElementById('studentName').value = studentName;
-    const gradDate = document.getElementById('gradDate').value;
-    if (!studentName.trim()){
-      showToast("Enter the student's first initial and last name before saving to the shared database.", {error:true});
-      return;
-    }
-    const payloadState = {
-      core: state.core, pathway: state.pathway, cte: state.cte,
-      notes: state.notes, pathwayKey: state.pathwayKey,
-      electiveAssignments: state.electiveAssignments, healthLinks: state.healthLinks, commLinks: state.commLinks,
-    };
+    const studentName = initialName($('studentName').value);
+    $('studentName').value = studentName; plan.name = studentName;
+    if (!studentName.trim()){ toast("Enter the student's first initial and last name before saving to the shared database.", true); return; }
     const { data, error } = await cloudCall('save_student_plan', {
-      p_id: cloudId,
-      p_student_name: studentName,
-      p_grad_date: gradDate,
-      p_pathway_key: state.pathwayKey || '',
-      p_state: payloadState,
+      p_id: cloudId, p_student_name: studentName, p_grad_date: plan.gradDate || '',
+      p_pathway_key: plan.pathwayKey || '', p_state: planState()
     });
-    if (error){
-      if (error.message !== 'CANCELLED') showToast('Could not save to the shared database: ' + error.message, {error:true});
-      return;
-    }
+    if (error){ if (error.message !== 'CANCELLED') toast('Could not save to the shared database: ' + error.message, true); return; }
     cloudId = data;
-    showToast('Saved "' + studentName + '" to the shared database.');
+    toast('Saved "' + studentName + '" to the shared database.');
   }
-
   async function openCloudPicker(){
     const { data, error } = await cloudCall('list_student_plans', {});
-    if (error){
-      if (error.message !== 'CANCELLED') showToast('Could not reach the shared database: ' + error.message, {error:true});
-      return;
-    }
+    if (error){ if (error.message !== 'CANCELLED') toast('Could not reach the shared database: ' + error.message, true); return; }
     showCloudPickerModal(data || []);
   }
-
   function showCloudPickerModal(rows){
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay';
+    const overlay = document.createElement('div'); overlay.className = 'modal-overlay';
     overlay.innerHTML =
-      '<div class="modal-card">' +
-        '<div class="modal-head"><h2>Load from shared database</h2>' +
-          '<button class="modal-close" type="button" aria-label="Close">&times;</button></div>' +
-        '<div class="modal-search"><input type="text" placeholder="Search by initial and last name…" id="cloudSearchInput" autocomplete="off"></div>' +
-        '<div class="modal-list" id="cloudModalList"></div>' +
-      '</div>';
+      '<div class="modal-card"><div class="modal-head"><h2>Load from shared database</h2><button class="modal-close" type="button" aria-label="Close">&times;</button></div>'
+      +'<div class="modal-search"><input type="text" placeholder="Search by initial and last name…" id="cloudSearchInput" autocomplete="off"></div>'
+      +'<div class="modal-list" id="cloudModalList"></div></div>';
     document.body.appendChild(overlay);
-
-    const closeModal = function(){ overlay.remove(); };
+    const closeModal = function(){ overlay.remove(); document.removeEventListener('keydown', escHandler); };
+    const escHandler = function(e){ if (e.key === 'Escape') closeModal(); };
+    document.addEventListener('keydown', escHandler);
     overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
     overlay.querySelector('.modal-close').addEventListener('click', closeModal);
-    document.addEventListener('keydown', function escHandler(e){
-      if (e.key === 'Escape'){ closeModal(); document.removeEventListener('keydown', escHandler); }
-    });
-
-    const listEl = overlay.querySelector('#cloudModalList');
-    const searchEl = overlay.querySelector('#cloudSearchInput');
-
+    const listEl = overlay.querySelector('#cloudModalList'), searchEl = overlay.querySelector('#cloudSearchInput');
     function render(filter){
       const f = (filter || '').toLowerCase();
-      const filtered = rows.filter(function(r){ return toInitialName(r.student_name).toLowerCase().indexOf(f) !== -1; });
+      const filtered = rows.filter(function(r){ return initialName(r.student_name).toLowerCase().indexOf(f) !== -1; });
       listEl.innerHTML = '';
-      if (!filtered.length){
-        listEl.innerHTML = '<div class="modal-empty">No matching students yet. Use "Save to Database" from that student\'s plan to add one.</div>';
-        return;
-      }
+      if (!filtered.length){ listEl.innerHTML = '<div class="modal-empty">No matching students yet. Use "Save to Database" from that student\'s plan to add one.</div>'; return; }
       filtered.forEach(function(r){
-        const row = document.createElement('div');
-        row.className = 'modal-row';
+        const row = document.createElement('div'); row.className = 'modal-row';
         const pw = PATHWAYS[r.pathway_key];
         const pwLabel = pw ? pw.label : (r.pathway_key || 'No pathway selected');
         const updated = r.updated_at ? new Date(r.updated_at).toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' }) : '';
         row.innerHTML =
-          '<div><div class="mrow-name">' + escapeHtml(toInitialName(r.student_name) || '(unnamed)') + '</div>' +
-          '<div class="mrow-meta">' + escapeHtml(pwLabel) + (r.grad_date ? ' &middot; ' + escapeHtml(r.grad_date) : '') + '</div></div>' +
-          '<div class="mrow-meta">Updated ' + escapeHtml(updated) + '</div>';
-        row.addEventListener('click', async function(){
-          closeModal();
-          await cloudLoadOne(r.id);
-        });
+          '<div><div class="mrow-name">' + esc(initialName(r.student_name) || '(unnamed)') + '</div>'
+          + '<div class="mrow-meta">' + esc(pwLabel) + (r.grad_date ? ' &middot; ' + esc(r.grad_date) : '') + '</div></div>'
+          + '<div class="mrow-meta">Updated ' + esc(updated) + '</div>';
+        row.addEventListener('click', async function(){ closeModal(); await cloudLoadOne(r.id); });
         listEl.appendChild(row);
       });
     }
@@ -1389,51 +1248,42 @@
     searchEl.addEventListener('input', function(){ render(searchEl.value); });
     searchEl.focus();
   }
-
   async function cloudLoadOne(id){
     const { data, error } = await cloudCall('load_student_plan', { p_id: id });
-    if (error){
-      if (error.message !== 'CANCELLED') showToast('Could not load that student: ' + error.message, {error:true});
-      return;
-    }
+    if (error){ if (error.message !== 'CANCELLED') toast('Could not load that student: ' + error.message, true); return; }
     const row = Array.isArray(data) ? data[0] : data;
-    if (!row){
-      showToast('That record could not be found -- it may have been deleted by another advisor.', {error:true});
-      return;
-    }
-    const s = row.state || {};
-    state.core = s.core || {};
-    state.pathway = s.pathway || {};
-    state.cte = s.cte || {};
-    state.notes = s.notes || '';
-    state.pathwayKey = s.pathwayKey || row.pathway_key || '';
-    state.electiveAssignments = s.electiveAssignments || {};
-    state.healthLinks = s.healthLinks || {};
-    state.commLinks = s.commLinks || {};
-    document.getElementById('studentName').value = toInitialName(row.student_name);
-    document.getElementById('gradDate').value = row.grad_date || '';
-    document.getElementById('pathwaySelect').value = state.pathwayKey || '';
+    if (!row){ toast('That record could not be found -- it may have been deleted by another advisor.', true); return; }
+    openPlanFrom(row.state || {}, row.student_name, row.grad_date, row.pathway_key);
     cloudId = row.id;
-    renderPathway();
-    renderCore();
   }
-
-  document.getElementById('cloudSaveBtn').addEventListener('click', cloudSave);
-  document.getElementById('cloudLoadBtn').addEventListener('click', openCloudPicker);
-  document.getElementById('cloudStatus').addEventListener('click', async function(){
-    if (!getStoredPasscode()){
-      ensurePasscode();
-      return;
-    }
-    if (await showConfirm('Forget the saved passcode on this device? You will be asked for it again next time.', {okLabel:'Forget it'})){
-      forgetPasscode();
-    }
+  $('cloudSaveBtn').addEventListener('click', cloudSave);
+  $('cloudLoadBtn').addEventListener('click', openCloudPicker);
+  $('cloudStatus').addEventListener('click', async function(){
+    if (!getStoredPasscode()){ ensurePasscode(); return; }
+    if (await confirmBox('Forget the saved passcode on this device? You will be asked for it again next time.', 'Forget it')) forgetPasscode();
   });
   updateCloudStatus();
 
-  buildSelect();
-  renderCore();
-  renderPathway();
+  renderAll();
 
+  /* Private deployment only: if roster files sit in /data next to this page (behind a staff login),
+     load them automatically. On a public copy these files do not exist and nothing happens.
+     Never put student files in the public GitHub Pages folder. */
+  (async function autoLoad(){
+    let got = 0;
+    for (const k of SCHOOLS.map(x=>x.key)){
+      try{
+        const r = await fetch('data/'+k+'_student_roster.csv', {cache:'no-store'});
+        const ct = r.headers.get('content-type')||'';
+        if (!r.ok || /text\/html/i.test(ct)) continue;
+        importCSV(await r.text()); got++;
+      }catch(_){}
+    }
+    if (got){ school = R.defaultSchool || SCHOOLS[0].key; if (SCHOOLS.length>1) $('schoolSel').value = school;
+      const mine = roster.findIndex(p=>p.school===school); if (mine>-1){ current=mine; plan=roster[mine]; }
+      refreshPicker(); renderAll(); rosterMsg(); }
+  })();
 })();
 </script>
+</body>
+</html>
